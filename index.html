@@ -229,11 +229,12 @@
   /* --- 適性検査ロゴ(3列×2段) --- */
   /* 段間28px(Figma 587:12424 実測: 1段目y=43+272 → 2段目y=343) */
   .logo-grid--row2 { margin-top: 28px; }
-  /* 遷移先が無いパネルなのでホバーのズームは掛けない(:hover側も同値で打ち消す)。
-     画像はHTMLのwidth/height実寸のまま中央配置=3x書き出しの縮小表示で滲まない。 */
-  .logo-grid .pane-apt img,
-  .logo-grid .pane-apt:hover img {
-    transform: translate(-50%, -50%);
+  /* ホバーのズームはコーポレートロゴ(.pane-1/2/3)と同一挙動にする。
+     --pane-img-scale(通常1.02 / ホバー1.08)と transition は上の共通ルール由来。
+     画像はHTMLのwidth/height実寸で中央配置。3x書き出しなので1.08倍でも
+     実効2.7x相当が残り、拡大しても滲まない。 */
+  .logo-grid .pane-apt img {
+    transform: translate(-50%, -50%) scale(var(--pane-img-scale));
   }
 
   /* --- Design concept モーダル --- */
@@ -407,9 +408,9 @@
     <section class="logos stage stage-3" aria-label="Corporate Logomark / Logotype">
       <h2>Corporate Logomark / Logotype</h2>
       <div class="logo-grid">
-        <a class="pane pane-1" href="logo-detail-1.html"><img src="assets/logo-v2/a-mark.svg?v=278" alt="ロゴマーク案1" /></a>
-        <a class="pane pane-2" href="logo-detail-2.html"><img src="assets/logo-v2/b-mark.svg?v=278" alt="ロゴマーク案2" /></a>
-        <a class="pane pane-3" href="logo-detail-3.html"><img src="assets/logo-v2/c-mark.svg?v=278" alt="ロゴマーク案3" /></a>
+        <a class="pane pane-1" href="logo-detail-1.html"><img src="assets/logo-v2/a-mark.svg?v=279" alt="ロゴマーク案1" /></a>
+        <a class="pane pane-2" href="logo-detail-2.html"><img src="assets/logo-v2/b-mark.svg?v=279" alt="ロゴマーク案2" /></a>
+        <a class="pane pane-3" href="logo-detail-3.html"><img src="assets/logo-v2/c-mark.svg?v=279" alt="ロゴマーク案3" /></a>
       </div>
     </section>
 
@@ -432,14 +433,14 @@
     <section class="logos stage stage-3" aria-label="適性検査 Logomark / Logotype">
       <h2>適性検査 Logomark / Logotype</h2>
       <div class="logo-grid">
-        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a1-cuoport-italic.png?v=278" width="178" height="67" alt="適性検査ロゴ案 Cuoport(イタリック)" /></div>
-        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a2-cuolabo-italic.png?v=278" width="178" height="67" alt="適性検査ロゴ案 Cuolabo(イタリック)" /></div>
-        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a3-cuoshiken-italic.png?v=278" width="240" height="67" alt="適性検査ロゴ案 Cuo適性検査(イタリック)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a1-cuoport-italic.png?v=279" width="178" height="67" alt="適性検査ロゴ案 Cuoport(イタリック)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a2-cuolabo-italic.png?v=279" width="178" height="67" alt="適性検査ロゴ案 Cuolabo(イタリック)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a3-cuoshiken-italic.png?v=279" width="240" height="67" alt="適性検査ロゴ案 Cuo適性検査(イタリック)" /></div>
       </div>
       <div class="logo-grid logo-grid--row2">
-        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b1-cuoport.png?v=278" width="176" height="75" alt="適性検査ロゴ案 Cuoport(正体)" /></div>
-        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b2-cuolabo.png?v=278" width="178" height="76" alt="適性検査ロゴ案 Cuolabo(正体)" /></div>
-        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b3-cuoshiken.png?v=278" width="236" height="67" alt="適性検査ロゴ案 Cuo適性検査(正体)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b1-cuoport.png?v=279" width="176" height="75" alt="適性検査ロゴ案 Cuoport(正体)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b2-cuolabo.png?v=279" width="178" height="76" alt="適性検査ロゴ案 Cuolabo(正体)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b3-cuoshiken.png?v=279" width="236" height="67" alt="適性検査ロゴ案 Cuo適性検査(正体)" /></div>
       </div>
     </section>
   </div>
