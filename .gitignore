@@ -1,6 +1,12 @@
 # Local Netlify folder(サイトIDなどローカル固有の状態が入るためコミットしない)
 .netlify
 
+# Cloudflare Wrangler のローカルキャッシュ。
+# cache/wrangler-account.json に Cloudflare の account.id / account.name
+# (アカウント名にはメールアドレスが含まれる)が保存されるため、
+# 公開リポジトリには絶対に含めない。デプロイのたびに再生成される。
+.wrangler/
+
 # macOS
 .DS_Store
 **/.DS_Store
