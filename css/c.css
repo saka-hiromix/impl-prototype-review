@@ -72,9 +72,13 @@ body.c-page ::selection {
 /* nav hover (案a): the ink sinks one step while a deep-blue
    underline slides in — blue works as a line, never as filled text.
    enter 0.4s / return 0.7s (asymmetric, expo). */
-/* グロナビ ロゴ: Figma正のSVG(assets/shared/logoCuolegaB.svg、
-   132×14.185、C=var(--c-accent) / 本体=#0D0D0E は SVG内の塗りをそのまま使用。
-   テキスト+CSS再現(.logo-word/.lc)は 2026-07-21 に廃止)。 */
+/* グロナビ ロゴ: base.css の .header-logo .logo-word(Chillax 600 / 20px /
+   letter-spacing 6.08px)をA案と共通で使う。Figma B/Header(516:13798)の
+   ロゴ枠 132×14.1848・全字スミ を再現したもの。
+   以前は assets/shared/logoCuolegaC.svg を <img> で参照していたが、
+   同ファイルはロゴ詳細ページ対応時にロックアップ用の大きいワードマーク
+   (797×79・細字)へ差し替わっており、ヘッダーには合わなくなったため
+   テキスト実装に戻した(2026-07-29)。 */
 .site-header--b .header-nav a {
   transition: color 0.7s var(--ease-out-expo);
 }
