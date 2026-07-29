@@ -1,0 +1,46 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 234.836 231.786" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Antenna">
+<path id="Band antenna right-top" d="M2.50173 76.7143C1.79328 77.6312 1.12215 78.649 0.851694 79.7772L0 78.8985C0 78.1987 0.545369 77.1743 1.63611 75.8253L2.50173 76.7143Z" fill="url(#paint0_linear_0_639)"/>
+<path id="Band antenna right-down" d="M145.505 223.959C144.27 225.416 143.65 226.572 143.55 227.364L142.572 226.363C142.572 225.595 143.216 224.436 144.557 222.98L145.505 223.959Z" fill="url(#paint1_linear_0_639)"/>
+<path id="Band antenna down" d="M173.293 226.639C173.999 227.915 174.509 229.874 174.344 230.761L173.061 231.786C173.082 230.524 172.667 228.503 172.05 227.64L173.293 226.639Z" fill="url(#paint2_linear_0_639)"/>
+<path id="Band antenna left-down" d="M234 150.391L234.836 151.241C234.565 151.241 234.305 151.026 233.475 151.515L232.426 150.438C233.015 150.223 233.693 150.229 234 150.391Z" fill="url(#paint3_linear_0_639)"/>
+<path id="Band antenna left-top" d="M90.8716 4.52679L91.7369 5.4034C91.473 5.31553 91.2421 5.34601 91.048 5.50933L90.1025 4.53956C90.3379 4.37494 90.5854 4.36216 90.8716 4.52679Z" fill="url(#paint4_linear_0_639)"/>
+<path id="Band antenna top" d="M62.885 0.437346L61.8563 1.28814C61.4111 0.874165 60.8451 0.699027 60.1648 0.830253L61.1297 0.0272765C61.8226 -0.0681225 62.4096 0.0910186 62.885 0.437346Z" fill="url(#paint5_linear_0_639)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_639" x1="1.60497" y1="74.6601" x2="-1.32257" y2="75.8831" gradientUnits="userSpaceOnUse">
+<stop stop-color="#364540"/>
+<stop offset="0.0141168" stop-color="#26332F"/>
+<stop offset="0.0484438" stop-color="#2F3E39"/>
+<stop offset="1" stop-color="#081B16"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_639" x1="144.454" y1="221.688" x2="141.08" y2="223.177" gradientUnits="userSpaceOnUse">
+<stop stop-color="#364540"/>
+<stop offset="0.0141168" stop-color="#26332F"/>
+<stop offset="0.0497916" stop-color="#2F3E39"/>
+<stop offset="1" stop-color="#081B16"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_639" x1="171.609" y1="230.415" x2="175.072" y2="231.312" gradientUnits="userSpaceOnUse">
+<stop stop-color="#364540"/>
+<stop offset="0.00943447" stop-color="#26332F"/>
+<stop offset="0.0467339" stop-color="#2F3E39"/>
+<stop offset="1" stop-color="#081B16"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_639" x1="234.627" y1="151.857" x2="235.043" y2="150.28" gradientUnits="userSpaceOnUse">
+<stop stop-color="#364540"/>
+<stop offset="0.0602976" stop-color="#26332F"/>
+<stop offset="0.189743" stop-color="#2F3E39"/>
+<stop offset="1" stop-color="#081B16"/>
+</linearGradient>
+<linearGradient id="paint4_linear_0_639" x1="91.1293" y1="5.43358" x2="91.3633" y2="4.93167" gradientUnits="userSpaceOnUse">
+<stop stop-color="#364540"/>
+<stop offset="0.0141168" stop-color="#26332F"/>
+<stop offset="0.385949" stop-color="#2F3E39"/>
+<stop offset="1" stop-color="#081B16"/>
+</linearGradient>
+<linearGradient id="paint5_linear_0_639" x1="62.952" y1="0.866575" x2="62.737" y2="-0.42274" gradientUnits="userSpaceOnUse">
+<stop stop-color="#364540"/>
+<stop offset="1" stop-color="#081B16"/>
+</linearGradient>
+</defs>
+</svg>

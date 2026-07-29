@@ -1,0 +1,1606 @@
+/* ============================================================
+   CUOLEGA — shared foundation (tokens, reset, motion primitives)
+   Design source: Figma "Cuolega Rebranding — Design Directions"
+   Canvas: 1440px fixed-width comps
+   ============================================================ */
+
+:root {
+  /* ---- A案 tokens ---- */
+  --a-ink: #111112;
+  --a-ink-2: #0d0d0e;
+  --a-paper: #ffffff;
+  --a-gray: #f3f3f3;
+  --a-line: rgba(17, 17, 18, 0.12);
+
+  /* ---- B案 tokens ---- */
+  --b-ink: #0d0d0e;
+  --b-paper: #fbfaf8;
+  --b-caption: #606070;
+  --b-accent: #4b7bff;
+  --b-accent-deep: #1f5ae0;
+  /* B案グロナビ ロゴ頭文字C(Figma 236:17351 実測 #1539a9)。
+     --b-accent / --b-accent-deep のどちらとも不一致のため独立トークン */
+  --b-logo-c: #1539a9;
+  /* B案News 行末矢印ボタンの地色(Figma 223:18396 Frame 10689 実測) */
+  --b-news-arrow-bg: #f0eee7;
+  --b-footer: #0d0d0e; /* Figma 362:10187 */
+  --b-white-82: rgba(255, 255, 255, 0.82);
+  --b-white-72: rgba(255, 255, 255, 0.72);
+  --b-white-60: rgba(255, 255, 255, 0.6);
+  --b-white-50: rgba(255, 255, 255, 0.5);
+  --b-white-40: rgba(255, 255, 255, 0.4);
+  --b-white-16: rgba(255, 255, 255, 0.16);
+  --b-line: rgba(13, 13, 14, 0.12);
+
+  /* ---- type ---- */
+  --font-jp: "YakuHanJP", "Noto Sans JP", sans-serif;
+  --font-en: "Lato", sans-serif;
+  --font-en-2: "Inter", sans-serif;
+
+  /* ---- motion ---- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-circ: cubic-bezier(0.85, 0, 0.15, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --dur-micro: 0.24s;
+  --dur-hover: 0.5s;
+  --dur-reveal: 1.1s;
+  --dur-mask: 1.25s;
+}
+
+/* ---------- reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 1440px;
+  font-family: var(--font-jp);
+  font-feature-settings: "palt";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+::selection {
+  background: #111112;
+  color: #fff;
+}
+
+/* ---------- frame ---------- */
+.frame {
+  width: 1440px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ============================================================
+   MOTION PRIMITIVES (driven by js/motion.js)
+   ============================================================ */
+
+/* --- fade / rise reveal --- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out-expo),
+    transform var(--dur-reveal) var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+
+[data-reveal="fade"] {
+  transform: none;
+}
+
+[data-reveal].is-inview {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- stagger container: children animate in sequence --- */
+[data-stagger] > * {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out-expo),
+    transform var(--dur-reveal) var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+[data-stagger].is-inview > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- image mask wipe: wrapper clips, inner image settles from scale --- */
+.mask-img {
+  position: relative;
+  overflow: hidden;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--dur-mask) var(--ease-in-out-circ);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: clip-path;
+}
+
+.mask-img > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.12);
+  transition: transform 1.9s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: transform;
+}
+
+.mask-img.is-inview {
+  clip-path: inset(0 0 0 0);
+}
+
+.mask-img.is-inview > img {
+  transform: scale(1);
+}
+
+/* wipe direction variants */
+.mask-img[data-wipe="left"] {
+  clip-path: inset(0 100% 0 0);
+}
+.mask-img[data-wipe="right"] {
+  clip-path: inset(0 0 0 100%);
+}
+.mask-img[data-wipe="top"] {
+  clip-path: inset(0 0 100% 0);
+}
+.mask-img[data-wipe].is-inview {
+  clip-path: inset(0 0 0 0);
+}
+
+/* --- line-split text reveal (hero) --- */
+.line-reveal .line {
+  display: block;
+  overflow: hidden;
+}
+
+.line-reveal .line > span {
+  display: inline-block;
+  transform: translateY(112%);
+  transition: transform 1.15s var(--ease-out-expo);
+  will-change: transform;
+}
+
+.line-reveal.is-inview .line:nth-child(1) > span { transition-delay: 0.05s; }
+.line-reveal.is-inview .line:nth-child(2) > span { transition-delay: 0.16s; }
+.line-reveal.is-inview .line:nth-child(3) > span { transition-delay: 0.27s; }
+
+.line-reveal.is-inview .line > span {
+  transform: translateY(0);
+}
+
+/* --- char-split reveal (js/motion.js wraps [data-chars] text) --- */
+.char-reveal .line {
+  display: block;
+  overflow: hidden;
+}
+
+.char-reveal .line > span {
+  transform: none;
+  transition: none;
+}
+
+.char-reveal .char {
+  display: inline-block;
+  transform: translateY(115%);
+  transition: transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--d, 0s);
+  will-change: transform;
+}
+
+.char-reveal.is-inview .char {
+  transform: translateY(0);
+}
+
+/* --- page transition veil (injected by js/motion.js) --- */
+.page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--veil-color, #fff);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.55s var(--ease-out-quart);
+}
+
+.page-veil.is-open {
+  opacity: 0;
+}
+
+body.b-page {
+  --veil-color: #fbfaf8;
+}
+
+/* --- parallax element (js sets --py) --- */
+[data-parallax] {
+  transform: translateY(var(--py, 0));
+  will-change: transform;
+}
+
+/* --- hover zoom for photos --- */
+.hover-zoom {
+  overflow: hidden;
+}
+
+.hover-zoom img {
+  transition: transform 1s var(--ease-out-expo);
+}
+
+.hover-zoom:hover img {
+  transform: scale(1.045);
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  [data-reveal],
+  [data-stagger] > *,
+  .mask-img,
+  .line-reveal .line > span,
+  .char-reveal .char {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .page-veil {
+    opacity: 0 !important;
+  }
+}
+
+/* ============================================================
+   HEADER (shared)
+   ============================================================ */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  transform: translateY(0);
+  /* 戻り(表示)は 0.45s — 隠れる時よりわずかに速く(追従感) */
+  transition:
+    transform 0.45s var(--ease-out-expo),
+    background-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
+  transition-duration: 0.6s, 0.4s, 0.4s; /* 隠れる側はゆっくり */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header.is-hidden { transition: none; }
+}
+
+.site-header .header-inner {
+  width: 1440px;
+  margin: 0 auto;
+  height: 80px;
+  padding: 0 136px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header--light {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.site-header--light.is-scrolled {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.site-header--dark {
+  background: transparent;
+}
+
+.site-header--dark.is-scrolled {
+  background: rgba(13, 13, 14, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.header-logo img {
+  width: 132px;
+  height: 14.185px; /* Figma 142:5337 logo */
+  display: block;
+}
+
+/* C-3: 最新Figmaはナビ英語化+Chillaxアウトライン(A/B共通、gap32、
+   cap9.7≈fs14/ls1.4)。実テキスト+Chillax(Fontshare)で再現 */
+.header-nav {
+  display: flex;
+  gap: 32px;
+}
+
+.header-nav a {
+  position: relative;
+  font-family: "Chillax", var(--font-en);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  line-height: 1;
+  padding: 4px 0;
+  white-space: nowrap;
+}
+
+/* C-3: header logotype as text (Figma outline 132×14.2 = Chillax) */
+.header-logo .logo-word {
+  font-family: "Chillax", var(--font-en-2);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 6.08px; /* Figma outline 可視幅132.00px(末尾アキ除き) */
+  color: inherit;
+}
+
+/* underline slide-in */
+.header-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-hover) var(--ease-out-expo);
+}
+
+/* C-3: hover = tours360 roll (via .ts-mask), no underline slide.
+   The static underline stays only for the current page. */
+.header-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.site-header--dark .header-nav a {
+  color: #fff;
+}
+
+/* A-7: dark hero header (a-about) — the text logotype must be white
+   (it was inheriting body ink → black/invisible on the dark hero).
+   Stays white when scrolled since the dark header keeps a dark bg. */
+.site-header--dark .header-logo .logo-word {
+  color: #fff;
+}
+
+/* header load-in */
+.header-anim .header-logo,
+.header-anim .header-nav a {
+  opacity: 0;
+  transform: translateY(-14px);
+  animation: headerDrop 0.9s var(--ease-out-expo) forwards;
+}
+
+.header-anim .header-nav a:nth-child(1) { animation-delay: 0.10s; }
+.header-anim .header-nav a:nth-child(2) { animation-delay: 0.15s; }
+.header-anim .header-nav a:nth-child(3) { animation-delay: 0.20s; }
+.header-anim .header-nav a:nth-child(4) { animation-delay: 0.25s; }
+.header-anim .header-nav a:nth-child(5) { animation-delay: 0.30s; }
+.header-anim .header-nav a:nth-child(6) { animation-delay: 0.35s; }
+.header-anim .header-nav a:nth-child(7) { animation-delay: 0.40s; }
+.header-anim .header-nav a:nth-child(8) { animation-delay: 0.45s; }
+
+@keyframes headerDrop {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ============================================================
+   BACK-TO-TOP (item7, LY-corp style) — injected by motion.js.
+   Circular button, arrow swaps up (exits top, re-enters bottom);
+   the disc darkens/(B) flashes blue for one beat on hover.
+   Appears after the FV, hides near the very top.
+   ============================================================ */
+.to-top {
+  position: fixed;
+  right: 40px;
+  bottom: 40px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  z-index: 90;
+  border: 0;
+  cursor: pointer;
+  background: var(--tt-bg, #111112);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity 0.5s var(--ease-out-expo),
+    transform 0.5s var(--ease-out-expo),
+    background-color 0.5s var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.to-top.is-on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.to-top .tt-ico {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.to-top .tt-ico svg {
+  position: absolute;
+  inset: 0;
+  width: 14px;
+  height: 14px;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+/* second arrow waits below, ready to rise in */
+.to-top .tt-ico svg + svg {
+  transform: translateY(16px);
+}
+
+@media (hover: hover) {
+  .to-top:hover .tt-ico svg       { transform: translateY(-16px); } /* exits top */
+  .to-top:hover .tt-ico svg + svg { transform: translateY(0); }     /* enters from below */
+}
+
+.to-top:active {
+  transform: scale(0.94);
+  transition: transform 0.15s ease;
+}
+
+/* A案: ink disc, quiet lighten on hover */
+.a-page .to-top { --tt-bg: #111112; }
+@media (hover: hover) { .a-page .to-top:hover { --tt-bg: #2b2b2e; } }
+
+/* B案: ink disc, one-beat blue on hover */
+.b-page .to-top { --tt-bg: #0d0d0e; }
+@media (hover: hover) { .b-page .to-top:hover { --tt-bg: var(--b-accent-deep); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top,
+  .to-top .tt-ico svg { transition: none; }
+}
+
+/* ============================================================
+   INBOUND CHART (item1c) — shared structure; colors per theme
+   in a.css (light) / b.css (dark). Bars grow scaleY on reveal,
+   Actual first then Forecast, ×1.8 draws after, labels count up.
+   ============================================================ */
+.ic-chart {
+  width: 1123px; /* Figma 156→1279 */
+  margin-top: 40px;
+}
+
+/* Figma(137:5929 / 236:17483 共通): 凡例はプロット左下・
+   塗りの四角 17.8×17.8 + Lato 12 / gap 12・項目間 31 */
+.ic-legend {
+  position: absolute;
+  left: 0;
+  bottom: 283px; /* ベースライン(58)+225 — Figma y1102 実測 */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  letter-spacing: 0.24px;
+}
+.ic-legend .ic-key {
+  width: 18px;
+  height: 18px;
+  border-radius: 0;
+  display: inline-block;
+}
+.ic-legend .ic-key-l { margin-right: 19px; /* 12+19=31 項目間 */ }
+
+.ic-plot {
+  position: relative;
+  height: 470px;
+  padding-bottom: 58px; /* room for year row (implicit) */
+}
+
+/* bars sit on the baseline (bottom of the 412px plot band) */
+.ic-bar {
+  position: absolute;
+  bottom: 58px;
+  width: 30px;
+  height: var(--h);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.7s var(--ease-out-expo);
+  transition-delay: calc(var(--i) * 0.045s);
+  border-radius: 0; /* Figma: 角丸なしの塗り棒 */
+}
+.ic-bar[data-year] { left: calc(var(--i) * 57.5px); /* Figma pitch */ }
+
+.ic-chart.is-on .ic-bar { transform: scaleY(1); }
+
+.ic-baseline {
+  position: absolute;
+  left: 0;
+  right: -12px;
+  bottom: 58px;
+  height: 1px;
+}
+
+/* ×1.8: FY2024頂点 → FY2030頂点 の細い実線(Figma 380.7px / 24.92° /
+   w0.96)。ドロー演出は維持(scaleX 0→1) */
+.ic-x18 {
+  position: absolute;
+  left: 748px;   /* bar-2024 左端 (904-156) */
+  bottom: 256px; /* 58 + 棒高198 */
+  width: 381px;
+  height: 170px;
+  pointer-events: none;
+}
+.ic-x18-line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 380.7px;
+  height: 1px;
+  transform: rotate(-24.92deg) scaleX(0);
+  transform-origin: left bottom;
+  transition: transform 0.6s var(--ease-out-expo) 1s;
+}
+.ic-chart.is-on .ic-x18-line { transform: rotate(-24.92deg) scaleX(1); }
+/* ラベルは線の中ほどの上(Figma x1046.9 y1027.7 / fs21.14 Lato Bold) */
+.ic-x18-label {
+  position: absolute;
+  left: 143px;
+  bottom: 94px;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 21.14px;
+  opacity: 0;
+  transition: opacity 0.5s ease 1.2s;
+}
+.ic-chart.is-on .ic-x18-label { opacity: 1; }
+
+.ic-anno {
+  position: absolute;
+  font-family: var(--font-en);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.5s ease, transform 0.5s var(--ease-out-expo);
+}
+.ic-chart.is-on .ic-anno { opacity: 1; transform: none; }
+/* Figma: 年度ラベル Noto Bold 11.53 / 数値は大きく太字 13.45(2030のみ
+   19.22)。上下2段・左揃え。forecast は小さい Regular が先頭に付く */
+.ic-anno { font-family: inherit; text-align: left; }
+.ic-anno .y { display: block; font-weight: 700; font-size: 11.53px; line-height: 1.4; }
+.ic-anno .y .fc { font-style: normal; font-weight: 400; margin-right: 0.6em; }
+.ic-anno .v { display: block; font-weight: 700; font-size: 13.45px; line-height: 1.2; }
+.ic-anno-19 { left: 415px;  bottom: 269px; transition-delay: 0.7s; }
+.ic-anno-24 { left: 706px;  bottom: 269px; transition-delay: 0.9s; }
+.ic-anno-30 { left: 1020px; bottom: 429px; transition-delay: 1.3s; }
+.ic-anno-30 .v { font-size: 19.22px; }
+
+/* 年ラベル(x軸): Figma実測 fs10 Lato・ベースライン14px下・両案共通 */
+.ic-years {
+  position: absolute;
+  left: 0;
+  bottom: 29px;
+  display: flex;
+  gap: 27.5px; /* 57.5 pitch − 30 幅 */
+  font-family: var(--font-en);
+  font-size: 10px;
+}
+.ic-years span { width: 30px; flex: none; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ic-bar, .ic-x18-line, .ic-x18-label, .ic-anno {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .ic-bar { transform: scaleY(1) !important; }
+  .ic-x18-line { transform: rotate(-25.8deg) scaleX(1) !important; }
+}
+
+/* ============================================================
+   SITE FOOTER (C-1, Figma A 236:14127 / B 236:14589 — shared
+   structure, theme colors differ). Type: Chillax (Fontshare) for
+   the outlined-in-Figma nav/headings; Noto Sans JP for RECRUIT;
+   Lato for ©. Arrows ride the LY swap language.
+   ============================================================ */
+.site-foot {
+  padding: 80px 138px;   /* Figma 362:10451 / 362:10187(156→138) */
+}
+
+.site-foot .foot-inner {
+  width: 1166px;         /* Figma 上段 1166.5 / 中段 1165 */
+  margin: 0 auto;
+}
+
+.site-foot .foot-grid {
+  position: relative;
+  height: 226px;  /* 上段105 + 40 + 中段41 + 40(→ 下段罫線 y306 rel226) */
+}
+
+/* --- CONTACT US (heading 35px cap + arrow) --- */
+.site-foot .foot-contact {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 27px; /* Figma 447:15254: 449.04末端 → 矢印614.04 */
+}
+
+/* Figma Frame 10685: CONTACT US block + 560px rule 24px below it */
+.site-foot .foot-contact-rule {
+  position: absolute;
+  left: 0;
+  top: 74px;
+  width: 509px;   /* Figma 362: 左カラム幅ぶん(CONTACT USの568ではない) */
+  height: 2px;    /* Figma stroke weight 2(上に2pxオフセット描画) */
+  background: rgba(17, 17, 18, 0.28);
+}
+
+.site-foot .foot-h {
+  font-family: "Chillax", var(--font-en);
+  font-weight: 500;
+  /* Figma 362(A/B共通): グリフ群 449.04×50。Chillax実測cap比0.67
+     → fs=74.63、1文字マスク構造込みの実DOM二分探索で ls=-1.92 */
+  font-size: 74.63px;
+  line-height: 0.67;      /* → box 50px */
+  letter-spacing: -1.92px;
+  white-space: nowrap;
+}
+
+/* --- arrow (24×16, swap: exits right / re-enters left) --- */
+.site-foot .f-arrow {
+  position: relative;
+  width: 26px;  /* Figma 447:15346 Group98「→」26×23 */
+  height: 23px;
+  overflow: hidden;
+  flex: none;
+}
+
+.site-foot .f-arrow--s {
+  width: 26px;  /* Figma 447:15352 Group98「→」26×21 */
+  height: 21px;
+}
+
+.site-foot .f-arrow svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.site-foot .f-arrow svg + svg {
+  transform: translateX(-140%);
+}
+
+@media (hover: hover) {
+  .site-foot a:hover .f-arrow svg {
+    transform: translateX(140%);
+    transition-duration: 0.45s;
+  }
+  .site-foot a:hover .f-arrow svg + svg {
+    transform: translateX(0);
+    transition-duration: 0.45s;
+  }
+}
+
+/* --- CONTACT US roll(tours360 翻案・9h)---
+   1文字ずつマスク(overflow:hidden)し、ホバーで現行(.fr-a)が上へ
+   抜け、複製(.fr-b)が下から入る。per-char 30ms の波。
+   入り 0.5s / 戻り 0.8s の非対称、cubic-bezier(0.22,1,0.36,1)。
+   RECRUIT(.foot-h-s)にも同言語を適用。 --- */
+.site-foot .fr-ch {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  vertical-align: top;
+  /* Chillaxの丸グリフはcap高を±1.9pxはみ出してインクが出る
+     (capAscent 50.89 vs baseline 49.0 @74.63px)。行箱ぴったりの
+     マスクだと上端が切れるため、上下0.08emの見えない余白を確保し
+     ネガティブマージンでレイアウト寸法は不変に保つ */
+  padding: 0.08em 0;
+  margin: -0.08em 0;
+}
+
+.site-foot .fr-a,
+.site-foot .fr-b {
+  display: inline-block;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 0.03s);
+  will-change: transform;
+}
+
+.site-foot .fr-b {
+  position: absolute;
+  left: 0;
+  top: 0.08em; /* マスクのpadding分を相殺し .fr-a と同位置に */
+  transform: translateY(130%); /* マスク拡張分だけ待機位置も深く */
+}
+
+@media (hover: hover) {
+  .site-foot .foot-contact:hover .fr-a,
+  .site-foot .foot-recruit:hover .fr-a {
+    transform: translateY(-130%); /* 拡張マスクから完全に抜ける距離 */
+    transition-duration: 0.5s;
+  }
+  .site-foot .foot-contact:hover .fr-b,
+  .site-foot .foot-recruit:hover .fr-b {
+    transform: translateY(0);
+    transition-duration: 0.5s;
+  }
+
+  /* 矢印: ロールに同調して右へ大きめ(10px)。戻りはゆっくり */
+  .site-foot .foot-contact .f-arrow,
+  .site-foot .foot-recruit .f-arrow {
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .site-foot .foot-contact:hover .f-arrow,
+  .site-foot .foot-recruit:hover .f-arrow {
+    transform: translateX(10px);
+    transition-duration: 0.5s;
+  }
+
+  /* 下線: 右へ抜けてから左から引き直される(一発再生) */
+  .site-foot .foot-contact:hover + .foot-contact-rule {
+    animation: footRuleRedraw 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* --- CONTACT US SVGワードマーク版(2026-07-22, Figma 362:10457 /
+       409:10136 のアウトライン字形をそのまま使用・字間ピクセル一致)。
+       構造は文字ロールと同じ .fr-ch/.fr-a/.fr-b(ホバー挙動を継承)。
+       セルはFigmaのグリフx座標に絶対配置(±1pxのAA余白込み)。
+       色は currentColor(A=インク / B=白に自動追従) --- */
+.site-foot .foot-h--svg {
+  position: relative;
+  display: block;
+  width: 449.04px;
+  height: 50px;
+  font-size: 0;
+  letter-spacing: 0;
+  line-height: 0;
+}
+
+.site-foot .foot-h--svg .fr-ch {
+  position: absolute;
+  top: -1px;
+  height: 52px;
+  padding: 0;  /* テキスト版のovershoot余白は不要(ベクターは0..50内) */
+  margin: 0;
+}
+
+.site-foot .foot-h--svg .fr-a,
+.site-foot .foot-h--svg .fr-b {
+  display: block;
+  height: 52px;
+}
+
+.site-foot .foot-h--svg .fr-b {
+  top: 0; /* テキスト版の 0.08em 相殺を打ち消し */
+}
+
+.site-foot .foot-h--svg svg {
+  display: block;
+}
+
+@keyframes footRuleRedraw {
+  0%      { transform: scaleX(1); transform-origin: right; }
+  42%     { transform: scaleX(0); transform-origin: right; }
+  42.01%  { transform-origin: left; }
+  100%    { transform: scaleX(1); transform-origin: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-foot .fr-a,
+  .site-foot .fr-b { transition: none; }
+  .site-foot .foot-contact:hover .fr-a,
+  .site-foot .foot-recruit:hover .fr-a { transform: none; }
+  .site-foot .foot-contact:hover .fr-b,
+  .site-foot .foot-recruit:hover .fr-b { transform: translateY(130%); }
+  .site-foot .foot-contact:hover .f-arrow,
+  .site-foot .foot-recruit:hover .f-arrow { transform: translateX(4px); transition: transform 0.3s ease; }
+  .site-foot .foot-contact:hover + .foot-contact-rule { animation: none; }
+}
+
+/* --- nav row (top-right, Figma x643 w487.5, gap 40) --- */
+.site-foot .foot-nav {
+  position: absolute;
+  right: 0;
+  top: 0;          /* Figma: nav y0, h9.73 (cap) */
+  display: flex;
+  gap: 40px;
+}
+
+.site-foot .foot-nav a {
+  position: relative;
+  font-family: "Chillax", var(--font-en);
+  font-weight: 500;
+  font-size: 13.6px;      /* → ABOUT 52.3 / CAREERS 70.3 (Figma実寸) */
+  line-height: 1;
+  letter-spacing: 1.16px;
+}
+
+.site-foot .foot-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .site-foot .foot-nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+    transition-duration: 0.45s;
+  }
+}
+
+/* --- award caption + RECRUIT row --- */
+.site-foot .foot-award {
+  position: absolute;
+  left: 0;
+  top: 145px;             /* Figma y225 - 80(pad) */
+  /* 2026-07-21 再実測(362系最新): Noto Sans JP Medium 14 / lh1.6 /
+     ls 5%(0.05em)。Chillax 10px は廃止。A=218×41 / B=240×41 */
+  width: 246px; /* Figma 447:15311(A/B共通) */
+  font-family: var(--font-jp);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+}
+
+.site-foot .foot-recruit {
+  position: absolute;
+  left: 246px;            /* Figma 447: award(246)の直後 @384-138 */
+  top: 148.5px;           /* 中段 y225+3.5 - 80: 2行ブロック(41)に対し
+                             RECRUIT(cap34)を縦中央 (41-34)/2=3.5 */
+  display: inline-flex;
+  align-items: center;
+  gap: 29px;              /* Figma 447: グリフ末端585→矢印614 */
+}
+
+/* 2026-07-22: B案は Figma 447:15734(items-center)と同じく、
+   award(2行)と RECRUIT を同一flex行で縦中央に揃える(固定top
+   だと実フォントのメトリクス差で中心線がずれるため)。
+   横位置は従来どおり award=246px 箱の直後に RECRUIT(gap 0)。 */
+.b-page .site-foot .foot-award-row {
+  position: absolute;
+  left: 0;
+  top: 145px;             /* 行全体の縦位置(Figma中段)*/
+  display: flex;
+  align-items: center;
+}
+
+.b-page .site-foot .foot-award-row .foot-award,
+.b-page .site-foot .foot-award-row .foot-recruit {
+  position: static;
+  top: auto;
+  left: auto;
+}
+
+.site-foot .foot-h-s {
+  font-family: "Chillax", var(--font-en);
+  font-weight: 500;
+  /* Figma 362(A/B共通): RECRUIT グリフ群 203×cap32(text box 34)。
+     fs=32/0.67=47.76、実DOM二分探索で ls=0.32 */
+  font-size: 47.76px;
+  line-height: 0.712;     /* → box 34px(丸文字の張り出し込み) */
+  letter-spacing: 0.13px; /* Figma 447: グリフ群 201×34(旧203) */
+  white-space: nowrap;
+}
+
+/* --- CUOLEGA logotype (Figma outline 252.7×27.1 @ x877,y99) --- */
+.site-foot .foot-logo {
+  position: absolute;
+  /* 2026-07-23: 右端基準に変更。letter-spacing は末尾「A」の後ろにも
+     10.2px 付くため、その分だけ外へ出して「A」の視覚右端を
+     nav(CAREERS)・©2027 と同じコンテンツ右端に一致させる */
+  left: auto;
+  right: -10.2px;
+  margin-right: 0;
+  top: 151.93px;          /* Figma 447: y231.9 - 80(A/B共通) */
+  font-family: "Chillax", var(--font-en-2);
+  font-weight: 600;
+  font-size: 38px;
+  line-height: 27px;
+  letter-spacing: 10.2px; /* Figma outline w252.7 */
+}
+
+/* --- rule + legal --- */
+.site-foot .foot-legal .rule {
+  /* Figma 362: 罫線は色指定なし(透明)→ A・Bとも描画しない。
+     高さ1pxはFigmaのオートレイアウトの占有として維持 */
+  display: block;
+  height: 1px;
+  background: none !important;
+}
+
+.site-foot .foot-legal .row {
+  margin-top: 11px;   /* Figma gap 11 */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;   /* Figma: 下揃え */
+  min-height: 26px;
+}
+
+.site-foot .foot-legal .links {
+  display: flex;
+  gap: 24px;          /* Figma */
+}
+
+.site-foot .foot-legal .links a {
+  position: relative;
+  font-size: 13px;
+  letter-spacing: 0.26px; /* 2% */
+  line-height: 2;
+}
+
+.site-foot .foot-legal .links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .site-foot .foot-legal .links a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+    transition-duration: 0.45s;
+  }
+}
+
+.site-foot .foot-legal .copy {
+  font-family: var(--font-en);   /* Lato(左のTerms/PrivacyはNoto Sans JP) */
+  font-size: 13px;
+  letter-spacing: 0.65px;        /* Figma 5% */
+  line-height: 2;
+}
+
+/* --- theme: A (gray / ink) --- */
+.a-page .site-foot {
+  background: var(--a-gray);
+  color: var(--a-ink);
+}
+.a-page .site-foot .foot-legal .rule { display: none; } /* Figmaは白16% → #f3f3f3上で不可視。レンダリング結果に合わせ非表示 */
+.a-page .site-foot .foot-contact-rule { background: var(--a-ink); }
+
+/* --- theme: B (near-black / white) --- */
+.b-page .site-foot {
+  background: var(--b-footer);
+  color: #fbfaf8; /* Figma 447:15674: 文字/ロゴ/矢印/線 = #fbfaf8 */
+}
+.b-page .site-foot .foot-legal .rule { background: rgba(255, 255, 255, 0.16); } /* Figma 295:19241 */
+.b-page .site-foot .foot-award { color: #fbfaf8; } /* Figma 447 */
+.b-page .site-foot .foot-legal .links a { color: var(--b-paper); } /* Terms/Privacy #fbfaf8 */
+.b-page .site-foot .foot-contact-rule { background: var(--b-paper); }
+
+.b-page .site-foot .foot-nav a::after,
+.b-page .site-foot .foot-legal .links a::after { background: var(--b-accent); }
+
+/* ============================================================
+   C-4: back-to-top inversion over dark sections. Default = dark
+   disc + white arrow; over a dark band it flips to a light disc
+   (+ hairline) + ink arrow, 0.3s color transition.
+   ============================================================ */
+.to-top {
+  color: #fff;
+  border: 1px solid transparent;
+  transition:
+    opacity 0.5s var(--ease-out-expo),
+    transform 0.5s var(--ease-out-expo),
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.to-top.is-inverted {
+  --tt-bg: #fbfaf8;
+  color: #111112;
+  border-color: rgba(17, 17, 18, 0.22);
+}
+
+/* B案: hover keeps the one-beat blue (white arrow) in both states */
+@media (hover: hover) {
+  .b-page .to-top.is-inverted:hover {
+    --tt-bg: var(--b-accent-deep);
+    color: #fff;
+  }
+  .a-page .to-top.is-inverted:hover {
+    --tt-bg: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top { transition: none; }
+}
+
+/* ============================================================
+   C-2: chart hover — hovered bar pops (brightness), the others
+   recede; a small tooltip shows the year value. JS (motion.js
+   inbound-chart) drives the tip position/text.
+   ============================================================ */
+.ic-bar {
+  cursor: default;
+  pointer-events: auto;
+}
+
+.ic-plot:hover .ic-bar:not(:hover) {
+  opacity: 0.42;
+}
+
+.ic-bar {
+  transition:
+    transform 0.7s var(--ease-out-expo),
+    opacity 0.35s ease,
+    filter 0.35s ease;
+  transition-delay: calc(var(--i) * 0.045s), 0s, 0s;
+}
+
+.ic-bar:hover {
+  filter: brightness(1.15);
+}
+
+.ic-tip {
+  position: absolute;
+  z-index: 3;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-out-expo), left 0.25s ease, top 0.25s ease;
+}
+
+.ic-tip.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.a-page .ic-tip { background: #111112; color: #fff; }
+.b-page .ic-tip { background: #fbfaf8; color: #0d0d0e; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ic-plot:hover .ic-bar:not(:hover) { opacity: 1; }
+  .ic-tip { transition: none; }
+}
+
+/* ============================================================
+   C-1/C-6: tours360-style text slide-up loop on hover. The label
+   slides up while a duplicate rises from below (vertical swap).
+   motion.js wraps target link labels into .ts-mask. Tone-neutral
+   (inherits color) so A=ink / B stays ink (no blue).
+   ============================================================ */
+.ts-mask {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.ts-mask .ts-a,
+.ts-mask .ts-b {
+  display: block;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.ts-mask .ts-b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(105%);
+}
+
+@media (hover: hover) {
+  a:hover .ts-mask .ts-a,
+  .news-row:hover .ts-mask .ts-a { transform: translateY(-105%); }
+  a:hover .ts-mask .ts-b,
+  .news-row:hover .ts-mask .ts-b { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-mask .ts-a, .ts-mask .ts-b { transition: none; }
+}
+
+/* ============================================================
+   GROWTH-CURVE GRAPH v2 (2026-07-22, Figma A 437:11540 / B 437:11905)
+   同一ジオメトリ(A基準・viewBox 1189×555)。B は SVG を +8px 下げ、
+   配色トークンとバー/ラベル座標だけテーマ分岐。ホバー挙動なし。
+   新要素: カーブ下の斜線ハッチ(clipPath+pattern・カーブに追従して
+   L→Rワイプ)/ 強調点ハローの一回だけの波紋(ripple)。
+   登場は js/motion.js "growth-graph"(スクロールイン1回)。
+   ============================================================ */
+.gc {
+  position: relative;
+  /* 2026-07-22(拡大end-state 437:11165/12847 準拠): 強調点の
+     ソフトリング(⌀476等)とカーブ末端は枠外へはみ出して見える
+     設計のためクリップしない */
+  overflow: visible;
+  /* 2026-07-23 完全版: コンテンツ列内で水平中央(左寄せ廃止) */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gc-svg { overflow: visible; }
+
+/* 2026-07-23「熱源」仕様(467:19957): 最終色は全て #111112、
+   ドットはリング無し・⌀20/⌀22、二重ハロー/ソフトリングは廃止
+   (Frame 10741/10742 のどちらにも存在しない) */
+/* 2026-07-23 差し替え(485:21169/485:20475): 小型 943×501・直線カーブ
+   (縦グラデstroke 黒/白→#4A6EE6)・ドット⌀17/23(青→黒グラデfill)・
+   青グロー4点(⌀60/77/77/95)・細バー1.66px。A/Bはジオメトリ同一 */
+.gc--a {
+  width: 943px;
+  height: 501px;
+  --gc-curve: #111112;
+  --gc-text: #181818;
+  --gc-hatch: #d8d8d8; /* 2026-07-23: 黒指定を撤回し前回の淡いグレーへ
+                          (490:23306 実測・白背景に控えめな濃度) */
+}
+
+.gc--a .gc-dot { stroke-width: 0; }
+.gc--a .gc-halo,
+.gc--a .gc-soft { display: none; }
+.gc--a .gc-ptr { background: #111112; }
+
+.gc--b {
+  width: 943px;
+  height: 501px;
+  --gc-curve: #fbfaf8;
+  --gc-text: #fbfaf8;
+  --gc-hatch: #444549; /* 2026-07-23: 濃度は前回値に戻す(白は濃すぎ) */
+}
+
+.gc--b .gc-ptr { background: #ffffff; } /* 485:20475 実測 */
+
+.gc-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 943px;
+  height: 501px;
+}
+
+/* (2026-07-23: B の +8px シフトは 476:20294 でA同一幾何になったため廃止) */
+
+/* 2026-07-23: 成長曲線の最終状態は単色(始点青グラデ廃止)。
+   描画中の青い光は .gc-heat(走る熱)が担い、通過後に定着 —
+   A: ベタ黒 #171717 / B: ベタ白 #fbfaf8(色だけの差) */
+.gc-curve {
+  fill: none;
+  stroke-width: 2.017;
+}
+
+.gc--a .gc-curve { stroke: #171717; }
+.gc--b .gc-curve { stroke: #fbfaf8; }
+
+/* カーブ下の斜線ハッチ(Figma実測: A=周期9.9px #f0f0f0 /
+   B=周期11.1px #3a3b3e、45°)。ワイプは clip-path(inset)で行い
+   パターンの变形を避ける */
+.gc-hatch-line { stroke: var(--gc-hatch); stroke-width: 1; }
+/* 2026-07-23(405:12731 / 476:20294): 斜線を2pxに(A・Bとも)。
+   色・間隔・45°・ワイプは不変 */
+.gc--a .gc-hatch-line,
+.gc--b .gc-hatch-line { stroke-width: 2; }
+
+/* 2026-07-23 訂正(490:23306 / 490:27655): ベタ塗りは撤回 — 面は
+   透明(背景が透ける)。斜線の「線だけ」を均一色で表示 */
+
+.gc-halo,
+.gc-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gc-halo-outer { fill: var(--gc-halo-outer); }
+.gc-halo-inner { fill: var(--gc-halo-inner); }
+
+/* 2026-07-23 最終挙動(490:23485/23486): 到達時は黒(濃色)、
+   光彩フェード後の最終色 = A: 黒ベタ #171717(全点)/
+   B: 白 #fbfaf8(中間3点)・2030のみ濃紺 #14203c。リング無し */
+.gc-dot { stroke: none; }
+.gc--a .gc-dot { fill: #171717; }
+.gc--b .gc-dot { fill: #fbfaf8; }
+/* 2026-07-23: グロー(ぼかし)の上で黒円がくっきり前面に読めるよう
+   真の黒に(濃紺#14203cは光彩中心と馴染みすぎて沈んで見えた) */
+.gc--b .gc-dot[data-x="848"] { fill: #0d0d0e; }
+
+/* 縦バー(2026-07-23: A・B共通 2px に統一。伸長は scaleY のみ=
+   幅は登場中・静止とも常に 2px) */
+.gc-ptr {
+  position: absolute;
+  width: 2px;
+  transform-origin: top center;
+  background: #bababa;
+}
+
+/* 485:21169/20475 実測(A/B同一幾何・軸 y475) */
+.gc-p-19 { left: 166px; top: 404.5px; height: 70.5px; }
+.gc-p-24 { left: 392px; top: 308.2px; height: 166.8px; }
+.gc-p-27 { left: 619px; top: 201.2px; height: 273.9px; }
+.gc-p-30 { left: 847px; top: 100.8px; height: 374.3px; }
+
+/* (2026-07-23: B のバー上書きは廃止 — 476:20294 でA同一幾何
+   〔軸y544・⌀20ドット基準〕になったため共有値をそのまま使用) */
+
+/* 数値ラベル(Chillax Semibold・中央揃え) */
+.gc-label {
+  position: absolute;
+  font-family: "Chillax", var(--font-en);
+  font-weight: 600;
+  color: var(--gc-text);
+  text-align: center;
+  white-space: nowrap; /* 2026-07-22: 「3,310万人」等の折り返し禁止
+                          (固定幅112pxでも1行を維持、中央基準は不変) */
+}
+
+.gc-label b { font-weight: 600; }
+
+/* 2026-07-23(485実測・A/B同一): 小型化に伴いフォントも約0.83倍 */
+.gc-l-19 { left: 130px; top: 351.2px; width: 74px; font-size: 17px; line-height: 25px; }
+.gc-l-19 span { font-size: 13px; }
+
+.gc-l-24 { left: 346px; top: 243px; width: 93px; font-size: 23px; line-height: 32px; }
+.gc-l-24 span { font-size: 17px; }
+
+/* 2026-07-23 追加: 2027ラベル(推測値4,600万人・体裁=2024と同一。
+   円中心 x619.5 に中央寄せ、上オフセット58.5px も2024と同じ) */
+.gc-l-27 { left: 573px; top: 142px; width: 93px; font-size: 23px; line-height: 32px; }
+.gc-l-27 span { font-size: 17px; }
+
+.gc-l-30 { left: 796.8px; top: -11.3px; width: 102px; }
+.gc-l-30 .l1 { font-size: 33px; line-height: 50.6px; }
+.gc-l-30 .l1 span { font-size: 23px; }
+.gc-l-30 .l2 { font-size: 23px; line-height: 32px; margin-top: -7.4px; }
+.gc-l-30 .l2 span { font-size: 17px; }
+
+/* 年ラベル(Chillax Medium 16・バー中心に揃え。485: y484) */
+.gc-year {
+  position: absolute;
+  top: 484px;
+  left: var(--cx);
+  transform: translateX(-50%);
+  font-family: "Chillax", var(--font-en);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--gc-text);
+}
+
+/* --- 登場アニメーション v3(2026-07-22 スクロールインタラクション改)
+       表示順: ①ハッチ面が左下→右上へ斜めワイプ(カーブの
+       ドローも同調・別ステップにしない) → ②各年ごとに
+       [縦線が下から上へ scaleY → 先端の円 → 数値/年号が下から
+       浮上(+カウントアップ)] を 2019→2024→2027→2030 の順に
+       0.55s 時差で展開 → ③最後に 1.8倍/6,000万人、2030の同心円は
+       中心(内側)→外側の順に一度だけ静かに広がる。
+       全体 ≈3.45s・セクションイン時に1回のみ・PC/SP共通。
+       is-play で再生 / is-static は即最終状態(reduced含む) --- */
+.gc:not(.is-static) .gc-dot { opacity: 0; transform: scale(0); }
+.gc:not(.is-static) .gc-soft { opacity: 0; transform: scale(0.5); }
+.gc:not(.is-static) .gc-halo { opacity: 0; transform: scale(0.6); }
+.gc:not(.is-static) .gc-ptr { transform: scaleY(0); }
+.gc:not(.is-static) .gc-label { opacity: 0; transform: translateY(12px); }
+.gc:not(.is-static) .gc-year { opacity: 0; transform: translateX(-50%) translateY(12px); }
+
+/* 斜めワイプ: mask 内の45°回転した白矩形が左下→右上へスライド */
+.gc:not(.is-static) .gc-wipe { transform: translateX(-4000px); }
+
+.gc.is-play .gc-wipe {
+  transform: translateX(0);
+  transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 縦線: 下端を起点に上へ伸びる */
+.gc-ptr { transform-origin: bottom center; }
+
+.gc.is-play .gc-ptr {
+  transform: scaleY(1);
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.gc.is-play .gc-dot {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s linear;
+}
+
+/* ============ A案「熱源」アニメ(467:19957)============
+   熱(オレンジ#e65a14)がカーブを左→右上へ走り、通過区間は下の黒
+   カーブへ冷えて定着。強調点は光彩(⌀93 radial)+⌀28膨張=状態1
+   → 減衰バウンスで⌀22黒に静定=状態2(Frame 10742)。
+   タイミング定数は motion.js の BASE0.6/STEP0.2/tDot(+0.45) に同期:
+   tDot(2024)=1.25s / tDot(2030)=1.65s。Aのみ・Bは不変。 */
+.gc-heat {
+  fill: none;
+  stroke: #3f6ae0; /* 2026-07-23 完全版: A・Bとも青(A旧オレンジ廃止) */
+  stroke-width: 3;
+  pointer-events: none;
+  opacity: 0;
+  stroke-dasharray: 1024 1024; /* 直線カーブ長 ≈1023.8(485実測) */
+  stroke-dashoffset: 1024;
+}
+
+.gc--a.is-play .gc-heat,
+.gc--b.is-play .gc-heat {
+  animation: gcHeatRun 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes gcHeatRun {
+  0% { stroke-dashoffset: 1024; opacity: 1; }
+  75% { stroke-dashoffset: 0; opacity: 1; }  /* 〜1.8s: 熱が右上端へ到達 */
+  100% { stroke-dashoffset: 0; opacity: 0; } /* 〜2.4s: じんわり冷えて定着 */
+}
+
+/* ============ 青グロー波紋(2026-07-23・485準拠)============
+   熱到達で点滅(⌀100%↔115%・ease-in-out・優雅に)。
+   中間3点(2019/2024/2027)=1回点滅→フェードで消える(ドットは残る)。
+   2030のみ 追加で2〜3回点滅し、グローを残したまま停止 */
+.gc-glow {
+  opacity: 0;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+  /* 共通要件②: エッジを溶かして光がじんわり空気に溶ける質感に
+     (多段アルファ減衰グラデ+blur=バンディング・硬い縁なし) */
+  filter: blur(5px);
+}
+
+.gc.is-play .gc-glow {
+  animation: gcGlowMid 1.6s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+/* 2030: 光彩を残したまま「呼吸するように」永続ループ(止めない)。
+   scale 1↔1.15(上限115%)+ opacity 0.8↔1.0、2.6s周期・ease-in-out */
+.gc.is-play .gc-glow--last {
+  animation:
+    gcGlowIn 0.9s cubic-bezier(0.45, 0, 0.55, 1) 1.65s both,
+    gcGlowBreathe 2.6s cubic-bezier(0.45, 0, 0.55, 1) 2.55s infinite;
+}
+
+.gc.is-play .gc-glow[data-x="168"] { animation-delay: 1.05s; }
+.gc.is-play .gc-glow[data-x="392"] { animation-delay: 1.25s; }
+.gc.is-play .gc-glow[data-x="620"] { animation-delay: 1.45s; }
+
+@keyframes gcGlowMid {
+  0% { opacity: 0; transform: scale(0.9); }
+  20% { opacity: 1; transform: scale(1.15); } /* 1回目の点滅(115%上限) */
+  45% { transform: scale(1); }
+  70% { opacity: 0.85; }
+  100% { opacity: 0; transform: scale(1); } /* フェードで消える */
+}
+
+@keyframes gcGlowIn {
+  0% { opacity: 0; transform: scale(0.9); }
+  55% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 0.8; transform: scale(1); } /* ループの起点(0.8)に着地 */
+}
+
+/* 呼吸するような穏やかな明滅(チカチカさせない・止めない) */
+@keyframes gcGlowBreathe {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* ドット: 打たれる瞬間の膨張→減衰静定(既存の動きを維持・fillは
+   gcDotGrad 固定のため色キーフレームは廃止) */
+.gc--a.is-play .gc-dot {
+  transition: none;
+  animation: gcDotHeat 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gcDotHeat {
+  0% { opacity: 0; transform: scale(0); }
+  30% { opacity: 1; transform: scale(1.4); } /* 打たれる瞬間 */
+  55% { transform: scale(0.95); }
+  75% { transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* B: 到達時は黒(濃色)シルエット → 光彩フェード後に白へ。
+   2030のみ最終も濃紺(fillは基底CSSの #14203c を使うため
+   keyframesに色を持たせない) */
+.gc--b.is-play .gc-dot {
+  transition: none;
+  animation: gcDotStrikeB 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gc--b.is-play .gc-dot--em { animation-name: gcDotStrikeBEmMid; }
+.gc--b.is-play .gc-dot--em[data-x="848"] { animation-name: gcDotStrikeBEmLast; }
+
+@keyframes gcDotStrikeB {
+  0% { opacity: 0; transform: scale(0); fill: #0d0d0e; }
+  22% { opacity: 1; transform: scale(1); fill: #0d0d0e; }
+  60% { fill: #0d0d0e; } /* 光彩が生きている間は黒 */
+  100% { opacity: 1; transform: scale(1); fill: #fbfaf8; } /* 消えた後に白 */
+}
+
+@keyframes gcDotStrikeBEmMid {
+  0% { opacity: 0; transform: scale(0); fill: #0d0d0e; }
+  22% { opacity: 1; transform: scale(1.9); fill: #0d0d0e; }
+  40% { transform: scale(0.95); }
+  55% { transform: scale(1.05); }
+  60% { transform: scale(1); fill: #0d0d0e; }
+  100% { opacity: 1; transform: scale(1); fill: #fbfaf8; }
+}
+
+@keyframes gcDotStrikeBEmLast {
+  0% { opacity: 0; transform: scale(0); }
+  22% { opacity: 1; transform: scale(1.9); }
+  40% { transform: scale(0.95); }
+  55% { transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); } /* fill = #14203c(基底CSS) */
+}
+
+.gc.is-play .gc-dot[data-x="168"] { animation-delay: 1.05s; }
+.gc.is-play .gc-dot[data-x="392"] { animation-delay: 1.25s; }
+.gc.is-play .gc-dot[data-x="620"] { animation-delay: 1.45s; }
+.gc.is-play .gc-dot[data-x="848"] { animation-delay: 1.65s; }
+
+/* バーへの熱伝播(色のみ・伸長は既存transition) */
+.gc--a.is-play .gc-ptr { animation: gcBarHeat 0.9s ease-out both; }
+.gc--b.is-play .gc-ptr { animation: gcBarHeatB 0.9s ease-out both; }
+.gc.is-play .gc-p-19 { animation-delay: 0.8s; }
+.gc.is-play .gc-p-24 { animation-delay: 1s; }
+.gc.is-play .gc-p-27 { animation-delay: 1.2s; }
+.gc.is-play .gc-p-30 { animation-delay: 1.4s; }
+
+@keyframes gcBarHeat {
+  0% { background-color: #3f6ae0; } /* 完全版: A案も青熱 */
+  100% { background-color: #111112; }
+}
+
+@keyframes gcBarHeatB {
+  0% { background-color: #3f6ae0; }
+  100% { background-color: #ffffff; }
+}
+
+/* 同心円ハロー(波紋): 2026-07-22 — 中心(内側)→外側の順に拡がり、
+   減衰バウンスで2〜3回弾んで定着(ループなし・最終scale(1))。
+   linear() 非対応ブラウザは1つ目の宣言(単発オーバーシュート)に
+   フォールバック。JSの inline transitionDelay 機構はそのまま有効。
+   ※2026-07-23: A案は「熱源」仕様に置換(.gc--a .gc-halo は非表示)。
+   このルールはB案の波紋として存続 */
+.gc.is-play .gc-halo {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s linear;
+  transition: transform 1s linear(0, 0.4 12%, 0.85 24%, 1.12 36%, 1.16 42%, 1.06 52%, 0.95 62%, 0.97 70%, 1.03 80%, 1.01 90%, 1), opacity 0.5s linear;
+}
+
+/* ソフトリング(拡大end-stateの常設要素): ハローの後に中心→外側へ
+   広がって定着(1回のみ・ループなし) */
+.gc-soft {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gc.is-play .gc-soft {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s linear;
+}
+
+.gc.is-play .gc-label {
+  opacity: 1;
+  transform: translateY(0);
+  transition: transform 0.6s var(--ease-out-expo), opacity 0.45s linear;
+}
+
+.gc.is-play .gc-year {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  transition: transform 0.6s var(--ease-out-expo), opacity 0.45s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gc .gc-dot,
+  .gc .gc-halo,
+  .gc .gc-soft,
+  .gc .gc-ptr,
+  .gc .gc-label,
+  .gc .gc-year { opacity: 1; transform: none; transition: none; animation: none; }
+  /* A熱源: 熱の走り・光彩は出さず状態2(黒・静定)を即時表示 */
+  .gc .gc-heat,
+  .gc .gc-glow { animation: none; opacity: 0; }
+  /* 2030のグローのみ最終状態として残す */
+  .gc .gc-glow--last { opacity: 1; }
+  .gc .gc-year { transform: translateX(-50%); }
+  .gc .gc-hatch { clip-path: none; transition: none; }
+  .gc .gc-wipe { transform: none; transition: none; }
+}
+
+
+.gc.is-static .gc-wipe { transform: none; transition: none; }
+
+/* is-static: 波紋は最終状態(中間3点=消滅 / 2030のみ残存) */
+.gc.is-static .gc-glow { animation: none; opacity: 0; }
+.gc.is-static .gc-glow--last { opacity: 1; }
+
+/* is-static(8sフェイルセーフ/reduced)時: JSが初期化で入れた
+   stroke-dashoffset=L(全隠し)が残るとカーブが永久に見えない。
+   インラインstyleより優先させるため !important で全線表示に固定 */
+.gc.is-static .gc-curve {
+  stroke-dasharray: none !important;
+  stroke-dashoffset: 0 !important;
+  transition: none !important;
+}

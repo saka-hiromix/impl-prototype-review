@@ -1,0 +1,36 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 6.47186 6.8505" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Silent/Ring">
+<path id="right button edge copy" fill-rule="evenodd" clip-rule="evenodd" d="M6.46288 6.15352C6.44379 6.45034 6.41314 6.8505 6.20223 6.8505C5.99132 6.8505 5.44053 6.09561 5.0602 5.70376C4.67987 5.31191 4.69729 5.22061 0.39641 1.00486C0.0858652 0.690604 -0.00637405 0.547676 0.0858651 0.321636C0.135468 0.200079 0.414119 0 0.546276 0C0.861287 0 0.968274 0.121557 1.35227 0.487955L5.96333 5.16913C6.33069 5.58008 6.49742 5.61634 6.46288 6.15352Z" fill="url(#paint0_linear_0_423)"/>
+<path id="right button edge" fill-rule="evenodd" clip-rule="evenodd" d="M6.41332 6.16393L5.88461 6.53805C6.02906 6.40572 5.84215 5.91253 5.46365 5.49779C5.21132 5.2213 0.615512 0.514389 0.615512 0.514389C0.48911 0.386908 0.300586 0.316053 0.203795 0.344283C0.175834 0.352438 0.0223848 0.43983 0.0519685 0.404476C0.179234 0.25239 0.518611 0.0252759 0.518611 0.0252759C0.594171 -0.014735 0.945522 0.000614036 1.08378 0.105917L5.77809 4.9497C5.964 5.15631 6.29874 5.4687 6.41332 5.6881C6.50861 5.93826 6.47201 6.11981 6.41332 6.16393Z" fill="url(#paint1_linear_0_423)"/>
+<g id="Side Button">
+<path id="Rectangle" fill-rule="evenodd" clip-rule="evenodd" d="M0.808135 0.58003L5.37361 5.33962C5.69942 5.65723 6.14735 6.40935 5.88523 6.53819C5.82443 6.56807 5.77153 6.51446 5.59458 6.37683L0.278493 0.979935C0.0218146 0.74012 -0.0911682 0.563305 0.0855801 0.363835C0.165805 0.273296 0.431146 0.236745 0.808135 0.58003Z" fill="url(#paint2_linear_0_423)"/>
+<mask id="mask0_0_423" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="6" height="7">
+<path id="Rectangle_2" fill-rule="evenodd" clip-rule="evenodd" d="M0.808135 0.58003L5.37361 5.33962C5.69942 5.65723 6.14735 6.40935 5.88523 6.53819C5.82443 6.56807 5.77153 6.51446 5.59458 6.37683L0.278493 0.979935C0.0218146 0.74012 -0.0911682 0.563305 0.0855801 0.363835C0.165805 0.273296 0.431146 0.236745 0.808135 0.58003Z" fill="var(--fill-0, white)"/>
+</mask>
+<g mask="url(#mask0_0_423)">
+<path id="Rectangle_3" fill-rule="evenodd" clip-rule="evenodd" d="M0.717565 0.931871L4.86593 5.18202C5.68956 6.01207 6.06823 6.85051 5.49635 6.45827L0.170765 1.0226C-0.0661528 0.752441 6.76048e-05 0.210918 0.717565 0.931871Z" fill="var(--fill-0, #72817C)"/>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_423" x1="3.38784" y1="3.31606" x2="3.00369" y2="3.66258" gradientUnits="userSpaceOnUse">
+<stop stop-color="#030E0A"/>
+<stop offset="0.45308" stop-color="#030E0A"/>
+<stop offset="1" stop-color="#5C6C67"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_423" x1="-3.1336" y1="3.42374" x2="2.85734" y2="9.79485" gradientUnits="userSpaceOnUse">
+<stop stop-color="#657771"/>
+<stop offset="0.0318213" stop-color="#03120D"/>
+<stop offset="0.0817799" stop-color="#AEC5BD"/>
+<stop offset="0.897902" stop-color="#AEC5BD"/>
+<stop offset="0.965729" stop-color="#061510"/>
+<stop offset="1" stop-color="#A1B3AC"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_423" x1="-2.95419" y1="3.56953" x2="2.77982" y2="9.49294" gradientUnits="userSpaceOnUse">
+<stop stop-color="#03120D"/>
+<stop offset="0.0584203" stop-color="#C7E5DC"/>
+<stop offset="0.927953" stop-color="#D8EFE8"/>
+<stop offset="1" stop-color="#061510"/>
+</linearGradient>
+</defs>
+</svg>

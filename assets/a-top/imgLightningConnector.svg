@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 10.1236 9.25267" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="lightning connector">
+<path id="Rectangle" d="M8.29763 0.628474C9.09117 0.00224305 10.0036 -0.234042 10.1142 0.283154C10.1463 0.433574 10.1142 0.687291 9.73361 0.989459L1.28472 8.11897C0.99731 8.35757 0.56907 8.73547 0 9.25267C0 7.8945 1.3234 6.41957 1.75451 6.07788L8.29763 0.628474Z" fill="url(#paint0_linear_0_578)"/>
+<mask id="mask0_0_578" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="11" height="10">
+<path id="Rectangle_2" d="M8.29763 0.628474C9.09117 0.00224305 10.0036 -0.234042 10.1142 0.283154C10.1463 0.433574 10.1142 0.687291 9.73361 0.989459L1.28472 8.11897C0.99731 8.35757 0.56907 8.73547 0 9.25267C0 7.8945 1.3234 6.41957 1.75451 6.07788L8.29763 0.628474Z" fill="var(--fill-0, white)"/>
+</mask>
+<g mask="url(#mask0_0_578)">
+<path id="Rectangle Copy" d="M7.65405 0.549361C8.44759 -0.0768698 9.58151 -0.233309 9.6921 0.283887C9.72426 0.434308 9.6921 0.688024 9.31154 0.990192L1.28446 7.69788C0.997054 7.93648 0.568814 8.31438 -0.000255585 8.83158C-0.000255585 7.47341 1.32314 5.99848 1.75426 5.65679L7.65405 0.549361Z" fill="url(#paint1_linear_0_578)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_578" x1="2.03415" y1="-0.531485" x2="1.40693" y2="9.65271" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C9D8D2"/>
+<stop offset="0.0350055" stop-color="#000F0A"/>
+<stop offset="0.105458" stop-color="#B0BDB7"/>
+<stop offset="0.900512" stop-color="#53675F"/>
+<stop offset="1" stop-color="#2A3B35"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_578" x1="4.03024" y1="3.85939" x2="5.14564" y2="5.45561" gradientUnits="userSpaceOnUse">
+<stop stop-color="#000805"/>
+<stop offset="1" stop-color="#2C3935"/>
+</linearGradient>
+</defs>
+</svg>

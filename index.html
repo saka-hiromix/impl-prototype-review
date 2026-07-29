@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>[INTERNAL] Branding Design / Implementation Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  :root {
+    --ink: #111112;
+    --ink-2: #6b6b70;
+    --pane: #fafafa;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  body {
+    background: #ffffff;
+    font-family: "Noto Sans JP", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 128px 32px 160px;
+  }
+
+  /* --- 段階的な出現(タイトル → カード → ロゴセクション) --- */
+  .stage {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: rise 0.8s var(--ease-out-expo) both;
+  }
+  .stage-1 { animation-delay: 0s; }
+  .stage-2 { animation-delay: 0.09s; }
+  .stage-3 { animation-delay: 0.18s; }
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* --- タイトル --- */
+  /* h1 が主役。他の要素はすべて小さく静かに。
+     余白は3段階: 大176(セクション間)/ 中56(ブロック間)/ 小8〜14 */
+  h1 {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 30px;
+    letter-spacing: 0.03em;
+    margin-bottom: 96px; /* 2026-07-23: 176→96(チャンク間を詰める) */
+  }
+  h1 .thin { font-weight: 500; color: var(--ink-2); }
+
+  /* --- 3案グリッド(C | B | A・3枚を1画面に横並び固定・スクロールなし) --- */
+  .carousel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  /* カードは静止(浮遊・影なし。リンクのホバーのみ)。3枚均等幅で
+     .wrap(max-width 1080)内に収める(横スクロール・スワイプなし) */
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--pane);
+    border-radius: 12px;
+    padding: 44px 32px 40px;
+  }
+  /* C案カードはハブ上では A/B と同トーン(緑・左ボーダーなし)。
+     エメラルドは実ページ c-top/c-about のアクセントとしてのみ使用。 */
+  .card .name {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 14px; /* 小 */
+  }
+  .card .policy {
+    font-size: 13.5px;
+    letter-spacing: 0.03em;
+    margin-bottom: 10px; /* 小: 方針⇄Design concept は同じ束 */
+  }
+  /* 副リンク: 小さく淡く。主リンク群とは中余白で分離 */
+  .concept-link {
+    display: inline-flex;
+    align-self: flex-start; /* flex列の中で伸びないよう=下線をテキスト幅に */
+    align-items: center;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink); /* 2026-07-22: グレー(#9a9a9e)→黒 */
+    background: none;
+    border: 0;
+    padding: 2px 0;
+    cursor: pointer;
+    position: relative;
+    margin-bottom: 56px; /* 中: 副⇄主リンク群の分離 */
+    transition: color 0.6s var(--ease-out-expo);
+  }
+  .concept-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.45; /* 常時は淡めの下線(リンクと分かる) */
+    transform: scaleX(1); /* was scaleX(0) — 常に表示 */
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-out-expo), opacity 0.6s var(--ease-out-expo);
+  }
+  .concept-link:hover {
+    /* 本文が黒になったため色変化は廃止。反応は下線の濃度で出す */
+    transition-duration: 0.35s;
+  }
+  .concept-link:hover::after { transform: scaleX(1); opacity: 0.9; transition-duration: 0.35s; }
+
+  /* 主リンク: スミで明快。矢印とテキストは一体(gap 8・塊で動く) */
+  .links { display: flex; flex-direction: column; gap: 10px; /* 小: 塊に見せる */ }
+  .links a {
+    position: relative;
+    align-self: flex-start;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 2px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transform: translateX(0);
+    transition: transform 0.6s var(--ease-out-expo); /* 戻り */
+  }
+  /* 矢印はFigma 137:12045 のSVG(14×12実測、stroke2の張り出し込み16×14) */
+  .links a .arrow { display: inline-flex; }
+  .links a .arrow svg { display: block; }
+  .links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-out-expo); /* 戻り */
+  }
+  .links a:hover {
+    transform: translateX(3px); /* テキスト+矢印が一体で右へ */
+    transition-duration: 0.35s; /* 入り */
+  }
+  .links a:hover::after { transform: scaleX(1); transition-duration: 0.35s; }
+
+  /* --- Logomark / Logotype(枠のみ・素材待ち) --- */
+  .logos {
+    margin-top: 96px; /* 2026-07-23: 176→96(チャンク間を詰める・h1と同値) */
+  }
+  /* セクション見出し(WEBSITE DESIGN / LOGOMARK / LOGOTYPE)は
+     完全に同一ルールを共有: サイズ・太さ・字間・左位置・
+     見出し→中身の余白 28px */
+  .designs h2,
+  .logos h2 {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .logo-grid .pane {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    background: var(--pane);
+    border-radius: 12px;
+    height: 272px;
+    text-decoration: none;
+  }
+  /* 画像はFigma実測サイズで中央配置(object-fit: cover)。
+     微小オフセットはFigma上の実際の中心位置に合わせたもの */
+  .logo-grid .pane img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    object-fit: cover;
+    --pane-img-scale: 1.02; /* 待機時から微拡大(枠との隙間防止・LayerX参考) */
+    transition: transform 0.5s cubic-bezier(0.47, 0.16, 0.24, 1);
+  }
+  /* 詳細ページへのリンク化: ホバーで画像がゆっくりズーム(LayerXのカード画像ホバー参考)。
+     translate(中央配置)はper-pane値のまま、scaleだけ変数で差し替える */
+  @media (hover: hover) {
+    .logo-grid .pane:hover img { --pane-img-scale: 1.08; }
+  }
+  .logo-grid .pane-1 img {
+    width: 110px;
+    height: 82.36px;
+    transform: translate(calc(-50% + 1.83px), calc(-50% + 1px)) scale(var(--pane-img-scale));
+  }
+  .logo-grid .pane-2 img {
+    width: 90px;
+    height: 90px;
+    transform: translate(-50%, -50%) scale(var(--pane-img-scale));
+  }
+  .logo-grid .pane-3 img {
+    width: 90px;
+    height: 90px;
+    transform: translate(calc(-50% - 0.33px), -50%) scale(var(--pane-img-scale));
+  }
+
+  /* --- Design concept モーダル --- */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 32px;
+    visibility: hidden;
+  }
+  .modal.is-open { visibility: visible; }
+  .modal .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 17, 18, 0.28);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+  .modal.is-open .overlay { opacity: 1; }
+  .modal .box {
+    position: relative;
+    background: #fff;
+    border-radius: 14px;
+    max-width: 560px;
+    width: 100%;
+    max-height: min(80vh, 640px);
+    overflow: auto;
+    padding: 56px 56px 52px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
+  }
+  .modal.is-open .box { opacity: 1; transform: translateY(0); }
+  .modal .m-name {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 10px;
+  }
+  .modal .m-policy {
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-2);
+    margin-bottom: 32px;
+  }
+  .modal h3 {
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: 0.06em;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .modal .m-body p {
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    line-height: 2.1;
+  }
+  .modal .m-body p + p { margin-top: 16.8px; }
+  .modal .close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+  }
+  .modal .close svg { width: 14px; height: 14px; }
+  .modal .close:hover { opacity: 0.55; }
+  body.modal-open { overflow: hidden; }
+
+  @media (max-width: 900px) {
+    .logo-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .carousel { grid-template-columns: 1fr; } /* 狭幅は縦積み(はみ出し防止) */
+    h1 { margin-bottom: 64px; }
+    .modal .box { padding: 44px 32px 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage { animation: none; opacity: 1; transform: none; }
+    .links a, .links a::after, .concept-link, .concept-link::after { transition: none; }
+    .links a:hover { transform: none; }
+    .logo-grid .pane img { transition: none; }
+    .modal .overlay, .modal .box { transition: none; }
+    .modal.is-open .box { opacity: 1; transform: none; }
+  }
+
+  /* INTERNAL-ONLY:START — 内部レビュー確認用の印。Figma 587:12504 実測:
+     グレー帯(#42423F)+白文字・角丸2px・115×22。見出しの右端揃えではなく
+     「Implementation Prototype」の直後に9px空けてインラインで続ける。
+     この START〜END ブロックは本番デプロイ時に
+     scripts/deploy-production.sh が丸ごと自動除去する。 */
+  .internal-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 115px;
+    height: 22px;
+    margin-left: 18px;
+    vertical-align: middle;
+    position: relative;
+    top: -2px; /* vertical-align:middle だけだとFigmaより2px下がるため補正 */
+    background: #42423f;
+    border-radius: 2px;
+    color: #fff;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+  /* INTERNAL-ONLY:END */
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="stage stage-1">
+      <h1>Branding Design <span class="thin">/ Implementation Prototype</span><span class="internal-tag">Internal</span></h1>
+    </header>
+
+    <section class="designs stage stage-2" aria-label="Website Design">
+      <h2>Corporate Website Design</h2>
+      <div class="carousel">
+      <section class="card card-c">
+        <p class="name">Design C</p>
+          <p class="policy">斜め線 × エメラルドブルー</p>
+        <button class="concept-link" type="button" data-concept="c" aria-haspopup="dialog">
+          Design concept
+        </button>
+        <div class="links">
+          <a href="c-top.html">TOP <span class="arrow" aria-hidden="true"><svg viewBox="0 0 14 12" width="11" height="9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.8 6h11.2M8 1.4l4.6 4.6-4.6 4.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="c-about.html">ABOUT US <span class="arrow" aria-hidden="true"><svg viewBox="0 0 14 12" width="11" height="9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.8 6h11.2M8 1.4l4.6 4.6-4.6 4.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </div>
+      </section>
+      <section class="card card-b">
+        <p class="name">Design B</p>
+          <p class="policy">ブルーアクセント + 斜めスラッシュ</p>
+        <button class="concept-link" type="button" data-concept="b" aria-haspopup="dialog">
+          Design concept
+        </button>
+        <div class="links">
+          <a href="b-top.html">TOP <span class="arrow" aria-hidden="true"><svg viewBox="0 0 14 12" width="11" height="9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.8 6h11.2M8 1.4l4.6 4.6-4.6 4.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="b-about.html">ABOUT US <span class="arrow" aria-hidden="true"><svg viewBox="0 0 14 12" width="11" height="9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.8 6h11.2M8 1.4l4.6 4.6-4.6 4.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </div>
+      </section>
+      <section class="card card-a">
+        <p class="name">Design A</p>
+          <p class="policy">モノクロ・エディトリアル</p>
+        <button class="concept-link" type="button" data-concept="a" aria-haspopup="dialog">
+          Design concept
+        </button>
+        <div class="links">
+          <a href="a-top.html">TOP <span class="arrow" aria-hidden="true"><svg viewBox="0 0 14 12" width="11" height="9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.8 6h11.2M8 1.4l4.6 4.6-4.6 4.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a href="a-about.html">ABOUT US <span class="arrow" aria-hidden="true"><svg viewBox="0 0 14 12" width="11" height="9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.8 6h11.2M8 1.4l4.6 4.6-4.6 4.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </div>
+      </section>
+      </div>
+    </section>
+
+    <!-- ============ Corporate Logomark / Logotype ============ -->
+    <section class="logos stage stage-3" aria-label="Corporate Logomark / Logotype">
+      <h2>Corporate Logomark / Logotype</h2>
+      <div class="logo-grid">
+        <a class="pane pane-1" href="logo-detail-1.html"><img src="assets/logo-v2/a-mark.svg?v=276" alt="ロゴマーク案1" /></a>
+        <a class="pane pane-2" href="logo-detail-2.html"><img src="assets/logo-v2/b-mark.svg?v=276" alt="ロゴマーク案2" /></a>
+        <a class="pane pane-3" href="logo-detail-3.html"><img src="assets/logo-v2/c-mark.svg?v=276" alt="ロゴマーク案3" /></a>
+      </div>
+    </section>
+
+    <!-- ============ Aptitude Test Logomark / Logotype(素材待ち) ============
+         Figma 587:12424。3枠とも中身は未確定のため、既存と同じ寸法の
+         空パネルだけを置く(画像・リンクが決まり次第 .pane に追加する)。 -->
+    <section class="logos stage stage-3" aria-label="Aptitude Test Logomark / Logotype">
+      <h2>Aptitude Test Logomark / Logotype</h2>
+      <div class="logo-grid">
+        <div class="pane pane-empty"></div>
+        <div class="pane pane-empty"></div>
+        <div class="pane pane-empty"></div>
+      </div>
+    </section>
+
+    <!-- ============ Recruitment Site Design(素材待ち) ============
+         Figma 587:12443。上に同じく空パネルのみ。 -->
+    <section class="logos stage stage-3" aria-label="Recruitment Site Design">
+      <h2>Recruitment Site Design</h2>
+      <div class="logo-grid">
+        <div class="pane pane-empty"></div>
+        <div class="pane pane-empty"></div>
+        <div class="pane pane-empty"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ Design concept モーダル ============ -->
+  <div class="modal" id="concept-modal" role="dialog" aria-modal="true" aria-labelledby="concept-title" hidden>
+    <div class="overlay" data-close></div>
+    <div class="box">
+      <button class="close" type="button" data-close aria-label="閉じる">
+        <svg viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <p class="m-name" id="concept-name"></p>
+      <p class="m-policy" id="concept-policy"></p>
+      <h3 id="concept-title"></h3>
+      <div class="m-body" id="concept-body"></div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    /* ================================================
+       コンセプト文(※コンセプト文 差し替え可)
+       2案ぶんをこの1箇所にまとめて記述。
+       body は配列1要素 = 1段落。
+    ================================================ */
+    const CONCEPTS = {
+      c: {
+        name: "Design C",
+        policy: "最終案",
+        title: "二つの個性を、一つの最終案へ。",
+        body: [
+          "A案とB案、それぞれの強みを一つにまとめた最終案です。骨格はB案の斜めスラッシュを受け継ぎ、アクセントはブルーからエメラルド1色に絞りました。差し色を一点に限ることで、画面全体を落ち着いたトーンにしています。",
+          "登場の演出はA案を採用しました。ロゴと見出しは一文字ずつ右から入り、光の帯が横切ったあと、ロゴの「C」にだけエメラルドが灯ります。動きは必要な箇所だけに抑えています。",
+          "斜めスラッシュの構造、エメラルド1色の一貫性、抑えたモーション。A・B双方の要素を過不足なく両立させた構成です。",
+        ],
+      },
+      a: {
+        name: "Design A",
+        policy: "モノクロ・エディトリアル",
+        title: "静けさの中に、確かな熱量を。",
+        body: [
+          "色数を絞り、余白と写真の力で語るエディトリアルな設計です。装飾を削ぎ落とすことで、そこに写る「人」と「場所」——日本の食・宿泊文化を支える現場の空気そのものが立ち上がります。",
+          "スクロールに応じて白から黒へと静かに反転するトーン、文字が一文字ずつ立ち上がる余韻のあるモーション。派手さではなく、間と質感で信頼を伝える。クオレガが向き合う産業の重みと、その先にある確かな熱量を、静かに、しかし強く印象づけます。",
+        ],
+      },
+      b: {
+        name: "Design B",
+        policy: "ブルーアクセント + 斜めスラッシュ",
+        title: "前へ進む力を、かたちに。",
+        body: [
+          "斜めのスラッシュを構造の軸に据え、テクノロジーがもたらす推進力と前進感を視覚的に表現しました。画面を貫く斜線は、業界の課題を切り拓く姿勢そのものです。",
+          "ベースは白と黒。そこに一点だけ、ブルーを差す。線として、光として、一瞬だけ効かせることで、システマチックでありながら人の温度を失わない表情をつくります。",
+          "規律あるグリッドと歯切れのよいモーションが、プロダクトカンパニーとしての明快さと、これから伸びていく企業の速度感を伝えます。",
+        ],
+      },
+    };
+
+    const modal = document.getElementById("concept-modal");
+    const nameEl = document.getElementById("concept-name");
+    const policyEl = document.getElementById("concept-policy");
+    const titleEl = document.getElementById("concept-title");
+    const bodyEl = document.getElementById("concept-body");
+    let lastFocus = null;
+
+    const open = (key) => {
+      const c = CONCEPTS[key];
+      if (!c) return;
+      nameEl.textContent = c.name;
+      policyEl.textContent = c.policy;
+      titleEl.textContent = c.title;
+      bodyEl.innerHTML = "";
+      c.body.forEach((t) => {
+        const p = document.createElement("p");
+        p.textContent = t;
+        bodyEl.appendChild(p);
+      });
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      requestAnimationFrame(() => modal.classList.add("is-open"));
+      /* rAFが凍結する環境向けの保険 */
+      setTimeout(() => modal.classList.add("is-open"), 60);
+      document.body.classList.add("modal-open");
+      modal.querySelector(".close").focus();
+    };
+
+    const close = () => {
+      modal.classList.remove("is-open");
+      document.body.classList.remove("modal-open");
+      const done = () => { modal.hidden = true; };
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) done(); else setTimeout(done, 480);
+      if (lastFocus) lastFocus.focus();
+    };
+
+    document.querySelectorAll(".concept-link").forEach((b) =>
+      b.addEventListener("click", () => open(b.dataset.concept))
+    );
+    modal.querySelectorAll("[data-close]").forEach((el) =>
+      el.addEventListener("click", close)
+    );
+    document.addEventListener("keydown", (e) => {
+      if (modal.hidden) return;
+      if (e.key === "Escape") close();
+      /* フォーカストラップ: モーダル内のフォーカス可能要素で循環 */
+      if (e.key === "Tab") {
+        const f = [...modal.querySelectorAll("button, a, [tabindex]")].filter(
+          (el) => !el.disabled && el.offsetParent !== null
+        );
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
+        }
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

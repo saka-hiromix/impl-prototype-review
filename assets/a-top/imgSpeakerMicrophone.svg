@@ -1,0 +1,45 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 10.814 9.33011" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Speaker / Microphone ">
+<g id="Mask" filter="url(#filter0_d_0_708)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8.79969 0.296465C9.23017 -0.0651175 9.8476 -0.0993377 10.3154 0.212457L10.4475 0.300517C10.5145 0.345134 10.5745 0.399327 10.6257 0.461367C10.915 0.811792 10.8654 1.33037 10.515 1.61965L1.45209 9.10115C1.41398 9.13261 1.37322 9.16072 1.33027 9.18516C0.918476 9.41951 0.39468 9.27567 0.160333 8.86388C-0.132056 8.3501 -0.0156469 7.70078 0.437016 7.32057L8.79969 0.296465Z" fill="url(#paint0_linear_0_708)"/>
+</g>
+<mask id="mask0_0_708" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="11" height="10">
+<path id="Mask_2" fill-rule="evenodd" clip-rule="evenodd" d="M8.79969 0.296465C9.23017 -0.0651175 9.8476 -0.0993377 10.3154 0.212457L10.4475 0.300517C10.5145 0.345134 10.5745 0.399327 10.6257 0.461367C10.915 0.811792 10.8654 1.33037 10.515 1.61965L1.45209 9.10115C1.41398 9.13261 1.37322 9.16072 1.33027 9.18516C0.918476 9.41951 0.39468 9.27567 0.160333 8.86388C-0.132056 8.3501 -0.0156469 7.70078 0.437016 7.32057L8.79969 0.296465Z" fill="var(--fill-0, white)"/>
+</mask>
+<g mask="url(#mask0_0_708)">
+<g id="Speaker Copy" filter="url(#filter1_d_0_708)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8.37825 0.296465C8.80874 -0.0651175 9.42616 -0.0993377 9.89397 0.212457L10.0261 0.300517C10.093 0.345134 10.1531 0.399327 10.2043 0.461367C10.4936 0.811792 10.444 1.33038 10.0936 1.61965L1.22736 8.92852C1.18924 8.95998 1.14848 8.98809 1.10553 9.01254C0.69374 9.24688 0.169944 9.10304 -0.0644029 8.69125C-0.356792 8.17747 -0.240383 7.52815 0.21228 7.14794L8.37825 0.296465Z" fill="url(#paint1_linear_0_708)"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_708" x="3.55067e-09" y="0" width="10.814" height="9.33011" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="0.0325129"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.60189 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_708"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_708" result="shape"/>
+</filter>
+<filter id="filter1_d_0_708" x="-0.71243" y="-0.975388" width="11.5927" height="10.1004" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="-0.487694"/>
+<feGaussianBlur stdDeviation="0.243847"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_708"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_708" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_0_708" x1="2.60735" y1="-3.03574" x2="-2.09014" y2="8.95223" gradientUnits="userSpaceOnUse">
+<stop stop-color="#020202"/>
+<stop offset="0.0715373" stop-color="#565555"/>
+<stop offset="0.210505" stop-color="#616161"/>
+<stop offset="0.916388" stop-color="#6B6B6B"/>
+<stop offset="1"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_708" x1="5.78858" y1="5.06146" x2="4.97823" y2="3.73389" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2C2C2C"/>
+<stop offset="1" stop-color="#141414"/>
+</linearGradient>
+</defs>
+</svg>

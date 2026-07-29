@@ -1,0 +1,75 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 14.9771 14.0961" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Camera">
+<path id="Oval" fill-rule="evenodd" clip-rule="evenodd" d="M7.48856 14.0961C3.35274 14.0961 0 10.9406 0 7.04806C0 3.15552 3.35274 0 7.48856 0C11.6244 0 14.9771 3.15552 14.9771 7.04806C14.9771 10.9406 11.6244 14.0961 7.48856 14.0961Z" fill="url(#paint0_linear_0_499)"/>
+<g id="Lens">
+<g id="Path" filter="url(#filter0_d_0_499)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1.64048 0.88594C2.22063 0.850663 2.70542 1.29514 2.72452 1.87871C2.74671 2.46228 2.32458 2.96395 1.78043 2.99923C1.238 3.03451 0.750094 2.59003 0.691904 2.00646C0.636799 1.42289 1.06204 0.921216 1.64048 0.88594Z" fill="url(#paint1_linear_0_499)"/>
+</g>
+<mask id="mask0_0_499" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="3" height="4">
+<path id="Path_2" fill-rule="evenodd" clip-rule="evenodd" d="M1.64048 0.88594C2.22063 0.850663 2.70542 1.29514 2.72452 1.87871C2.74671 2.46228 2.32458 2.96395 1.78043 2.99923C1.238 3.03451 0.750094 2.59003 0.691904 2.00646C0.636799 1.42289 1.06204 0.921216 1.64048 0.88594Z" fill="var(--fill-0, white)"/>
+</mask>
+<g mask="url(#mask0_0_499)">
+<g id="Path_3" filter="url(#filter1_d_0_499)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1.65381 1.12074C2.10178 1.09331 2.47911 1.43901 2.49734 1.8929C2.51745 2.34679 2.18885 2.73698 1.76266 2.76441C1.33751 2.79185 0.958298 2.44614 0.916417 1.99226C0.876403 1.53837 1.20688 1.14818 1.65381 1.12074Z" fill="url(#paint2_linear_0_499)"/>
+</g>
+<path id="Path_4" fill-rule="evenodd" clip-rule="evenodd" d="M1.66797 1.35556C1.98562 1.33596 2.25533 1.5829 2.27077 1.9071C2.28716 2.23131 2.05226 2.51001 1.74572 2.52961C1.43971 2.54921 1.16904 2.30228 1.14154 1.97807C1.11499 1.65387 1.35085 1.37516 1.66797 1.35556Z" fill="url(#paint3_radial_0_499)"/>
+<g id="Path_5" filter="url(#filter2_f_0_499)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1.91877 1.12575C2.04675 1.11792 2.15527 1.21669 2.16121 1.34637C2.16731 1.47605 2.07 1.58754 1.94379 1.59537C1.81768 1.60321 1.709 1.50444 1.70113 1.37476C1.69341 1.24508 1.79087 1.13359 1.91877 1.12575Z" fill="var(--fill-0, #0D1343)"/>
+</g>
+<path id="Path_6" opacity="0.351795" fill-rule="evenodd" clip-rule="evenodd" d="M1.93175 1.83239C1.99198 1.82096 2.06583 1.92949 2.09675 2.07479C2.12777 2.22009 2.10521 2.34714 2.04632 2.35857C1.98748 2.36999 1.91352 2.26147 1.88116 2.11617C1.84891 1.97087 1.87158 1.84382 1.93175 1.83239Z" fill="var(--fill-0, #8361FF)"/>
+<path id="Path_7" opacity="0.28111" fill-rule="evenodd" clip-rule="evenodd" d="M1.49369 1.34936C1.62064 1.34152 1.72987 1.44029 1.73773 1.56997C1.74574 1.69965 1.65081 1.81114 1.52565 1.81898C1.40056 1.82681 1.29118 1.72804 1.28139 1.59836C1.27175 1.46868 1.36683 1.35719 1.49369 1.34936Z" fill="var(--fill-0, #37759E)"/>
+<g id="Path_8" opacity="0.773996" filter="url(#filter3_f_0_499)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1.96811 1.36251C2.09521 1.35467 2.20313 1.45344 2.20921 1.58312C2.21545 1.7128 2.11896 1.82429 1.99364 1.83213C1.8684 1.83996 1.76033 1.74119 1.75231 1.61151C1.74445 1.48183 1.8411 1.37034 1.96811 1.36251Z" fill="var(--fill-0, #513CDA)"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_499" x="0.524534" y="0.721412" width="2.36339" height="2.44234" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.0812823"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_499"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_499" result="shape"/>
+</filter>
+<filter id="filter1_d_0_499" x="0.913135" y="1.11922" width="1.58508" height="1.64672" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.129412 0 0 0 0 0.45098 0 0 0 0 0.533333 0 0 0 0.27046 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_499"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_499" result="shape"/>
+</filter>
+<filter id="filter2_f_0_499" x="1.2588" y="0.683422" width="1.34458" height="1.35429" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.220948" result="effect1_foregroundBlur_0_499"/>
+</filter>
+<filter id="filter3_f_0_499" x="1.30997" y="0.920172" width="1.34142" height="1.35429" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.220948" result="effect1_foregroundBlur_0_499"/>
+</filter>
+<linearGradient id="paint0_linear_0_499" x1="0" y1="0" x2="0" y2="14.0961" gradientUnits="userSpaceOnUse">
+<stop stop-color="#222222"/>
+<stop offset="1" stop-color="#141414"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_499" x1="0.630887" y1="1.17005" x2="1.22171" y2="3.1675" gradientUnits="userSpaceOnUse">
+<stop stop-color="#003472"/>
+<stop offset="0.605134" stop-color="#00050B" stop-opacity="0.0965401"/>
+<stop offset="1" stop-color="#305379"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_499" x1="0.817571" y1="1.36865" x2="1.33207" y2="2.92005" gradientUnits="userSpaceOnUse">
+<stop stop-color="#217388"/>
+<stop offset="0.186067" stop-color="#1D4455"/>
+<stop offset="0.581198" stop-opacity="0.01"/>
+<stop offset="1" stop-color="#6299E0"/>
+</linearGradient>
+<radialGradient id="paint3_radial_0_499" cx="0" cy="0" r="1" gradientTransform="matrix(0.172244 0.588115 -2.65989 0.840961 1.70554 1.94259)" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-color="#003B81"/>
+</radialGradient>
+</defs>
+</svg>

@@ -1,0 +1,29 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 4.96663 12.3907" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="USB-C Connector ">
+<path id="Rectangle" fill-rule="evenodd" clip-rule="evenodd" d="M4.02328 0.00810136C4.69028 -0.0855819 5.11846 0.648396 4.91622 1.42516L2.37474 10.8089C2.1725 11.5856 1.46784 12.2913 0.800833 12.3849C0.133828 12.4786 -0.136572 11.3986 0.0656672 10.6218L2.44937 1.58419C2.65161 0.807423 3.35627 0.101785 4.02328 0.00810136Z" fill="url(#paint0_linear_0_484)"/>
+<mask id="mask0_0_484" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="5" height="13">
+<path id="Rectangle_2" fill-rule="evenodd" clip-rule="evenodd" d="M4.02328 0.00810136C4.69028 -0.0855819 5.11846 0.648396 4.91622 1.42516L2.37474 10.8089C2.1725 11.5856 1.46784 12.2913 0.800833 12.3849C0.133828 12.4786 -0.136572 11.3986 0.0656672 10.6218L2.44937 1.58419C2.65161 0.807423 3.35627 0.101785 4.02328 0.00810136Z" fill="var(--fill-0, white)"/>
+</mask>
+<g mask="url(#mask0_0_484)">
+<g id="Rectangle Copy 3" filter="url(#filter0_d_0_484)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3.02563 -0.114884C3.69264 -0.208568 4.12082 0.52541 3.91858 1.30218L1.48686 10.3546C1.28462 11.1313 0.579969 11.837 -0.0870362 11.9307C-0.754041 12.0244 -1.13712 10.9182 -0.934876 10.1415L1.33906 1.43514C1.5413 0.658378 2.35863 -0.0212013 3.02563 -0.114884Z" fill="var(--fill-0, #2E2F31)"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_484" x="-0.988953" y="-0.122986" width="5.637" height="12.0593" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="0.679064"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.30324 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_484"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_484" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_0_484" x1="1.55966" y1="-4.70236" x2="-7.10568" y2="1.32573" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="0.164122" stop-color="#828388"/>
+<stop offset="0.871135" stop-color="#7A7B81"/>
+<stop offset="1"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,1748 @@
+/* ============================================================
+   CUOLEGA — B案 (Blue Accent / Diagonal Slash)
+   Pages: b-top.html / b-about.html
+   ============================================================ */
+
+body.b-page {
+  background: var(--b-paper);
+  color: var(--b-ink);
+}
+
+/* Figma comps place the B header in flow — offset the page under the fixed header */
+body.b-page .frame {
+  padding-top: 80px;
+}
+
+body.b-page ::selection {
+  background: var(--b-accent);
+  color: #fff;
+}
+
+/* ============================================================
+   HEADER (B)
+   ============================================================ */
+.site-header--b {
+  background: rgba(251, 250, 248, 0.92);
+}
+
+.site-header--b.is-scrolled {
+  background: rgba(251, 250, 248, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  /* 2026-07-23: 下1pxグレー線(box-shadow)はA案同様に廃止 */
+}
+
+/* nav hover (案a): the ink sinks one step while a deep-blue
+   underline slides in — blue works as a line, never as filled text.
+   enter 0.4s / return 0.7s (asymmetric, expo). */
+/* グロナビ ロゴ: Figma正のSVG(assets/shared/logoCuolegaB.svg、
+   132×14.185、C=#1539A9 / 本体=#0D0D0E は SVG内の塗りをそのまま使用。
+   テキスト+CSS再現(.logo-word/.lc)は 2026-07-21 に廃止)。 */
+.site-header--b .header-nav a {
+  transition: color 0.7s var(--ease-out-expo);
+}
+
+.site-header--b .header-nav a::after {
+  background: var(--b-accent-deep);
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+/* C-3: B header hover = roll (via .ts-mask), no blue underline / color shift */
+
+@media (hover: none) {
+  /* neutralize the shared (unguarded) underline trigger on touch */
+  .site-header--b .header-nav a:hover::after {
+    transform: scaleX(0);
+  }
+}
+
+/* 2026-07-22: B案も現在ページの静的下線は表示しない(A案と統一)。
+   ヘッダーホバーは ts-mask ロール式のため副作用なし。 */
+.site-header--b .header-nav a[aria-current="page"] {
+  color: var(--b-ink);
+}
+
+.site-header--b .header-nav a[aria-current="page"]::after {
+  background: var(--b-ink);
+  transform: scaleX(0);
+  transition: none;
+}
+
+/* ============================================================
+   B COMPONENTS
+   ============================================================ */
+
+/* --- text link with circled arrow --- */
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-en);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 1.6px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.textlink .circ {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  position: relative;
+  flex: none;
+  background: currentColor;
+  transition: transform 0.7s var(--ease-out-expo), background-color 0.7s var(--ease-out-expo);
+}
+
+/* LY風スワップ(item5): 円をマスクにし、矢印が右へ抜け複製が左から
+   入り直す。motion.js が2本目の矢印を .circ に注入。円は overflow:hidden */
+.textlink .circ {
+  overflow: hidden;
+}
+
+.textlink .circ svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 10px;
+  height: 10px;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.textlink .circ svg + svg {
+  transform: translateX(-200%); /* 待機: 円マスク左外 */
+}
+
+.textlink .label {
+  position: relative;
+}
+
+/* B-2改: ホバーは矢印スワップのみ。青い下線・青の色変化は全廃、
+   円の拡大も無し(静かで上品に、矢印が少し動くだけ)。 */
+@media (hover: hover) {
+  .textlink:hover .circ svg {
+    transform: translateX(200%); /* 右へ抜ける */
+    transition-duration: 0.45s;
+  }
+
+  .textlink:hover .circ svg + svg {
+    transform: translateX(0); /* 左から入り直す */
+    transition-duration: 0.45s;
+  }
+}
+
+/* --- pill variant (Figma 223:18141 Frame 10662): outlined capsule
+   131×36, 1px ink stroke, transparent bg. The circ is transparent
+   (arrow ink) and fills blue on hover — the LY swap + underline
+   behaviours of .textlink stay intact. --- */
+.textlink--pill {
+  height: 36px;
+  padding: 0 16px; /* Figma Frame 10662: pad 8/16, gap 4 → 131/99px wide */
+  gap: 4px;
+  border: 1px solid var(--b-ink);
+  border-radius: 999px;
+  transition: background-color 0.5s var(--ease-out-expo);
+}
+
+/* dark-band variant (Recruit): white outline + white arrow */
+.textlink--pill.pill-ondark {
+  border-color: var(--b-paper);
+}
+.textlink--pill.pill-ondark .circ svg path {
+  stroke: var(--b-paper);
+}
+
+.textlink--pill .circ {
+  background: transparent;
+}
+
+.textlink--pill .circ svg path {
+  stroke: var(--b-ink);
+  transition: stroke 0.4s var(--ease-out-expo);
+}
+
+/* B-2改: ピルも青を廃止。ホバーは矢印スワップのみ(円は塗り替えない)。 */
+
+/* --- filled-disc variant(2026-07-22 実測 A/TextLink 376:10890 ほか)---
+   [テキスト(Lato Medium 16 / ls10%)] → gap5 → [塗りの正円20×20 +
+   斜め矢印↗ 6.51×6(stroke 1, round)]。明背景=黒丸+白矢印 /
+   暗背景(.circ-ondark)=白丸+黒矢印。
+   ホバーは holon-inc.jp の c-viewall を実測して翻案:
+   (a) 円は動かさず色も反転しない (b) 円のマスク内で↗矢印が
+   右上へ斜めに抜け、複製が左下から同軸で入り直す(holonは
+   -45°回転マスク+水平スワップ、当実装はネイティブ↗矢印+
+   対角translateで等価) (c) 入り0.45s / 戻り0.7s・expo の
+   本プロジェクト非対称スピードに載せる。下線・青は使わない。 --- */
+.textlink--circ {
+  gap: 5px; /* Figma: ラベル右端→円 5px */
+  color: var(--b-ink);
+}
+
+.textlink--circ .circ {
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: var(--b-ink);
+  color: var(--b-paper);
+  position: relative;
+  overflow: hidden;
+  flex: none;
+}
+
+.textlink--circ .circ svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 6.51px;
+  height: 6px;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+/* 複製は待機位置=円マスクの左下外(↗の逆軸) */
+.textlink--circ .circ svg + svg {
+  transform: translate(-16px, 16px);
+}
+
+.textlink--circ .label {
+  margin-left: 0;
+  font-size: 16px;
+  letter-spacing: 1.6px;
+  /* 2026-07-22: ラベルも矢印スワップと同期して前進(戻り0.7s) */
+  transition: transform 0.7s var(--ease-out-expo);
+  will-change: transform;
+}
+
+.textlink--circ.circ-ondark { color: var(--b-paper); }
+.textlink--circ.circ-ondark .circ {
+  background: var(--b-paper);
+  color: var(--b-ink);
+}
+
+@media (hover: hover) {
+  .textlink--circ:hover .circ svg {
+    transform: translate(16px, -16px); /* 右上へ斜めに抜ける */
+    transition-duration: 0.45s;
+  }
+  .textlink--circ:hover .circ svg + svg {
+    transform: translate(0, 0); /* 左下から入り直す */
+    transition-duration: 0.45s;
+  }
+  /* 2026-07-22: ラベル前進(translateX(3px))は円との gap 5px が実質
+     2px まで詰まり近すぎるため廃止(gap一定)。矢印ロール・縦ロールは維持 */
+  .textlink--circ:hover .label {
+    transform: none;
+    transition-duration: 0.45s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textlink--circ .circ svg { transition: none; }
+  .textlink--circ:hover .circ svg { transform: none; }
+  .textlink--circ:hover .circ svg + svg { transform: translate(-16px, 16px); }
+  .textlink--circ .label { transition: none; }
+  .textlink--circ:hover .label { transform: none; }
+}
+
+/* --- underlined variant (B-8, Figma Frame 10663): static 2px ink
+   bottom line, label + simple arrow (no circle), gap 32, pad 8/4.
+   Hover = arrow nudges right only (B-2: no blue, no color change). --- */
+.textlink--under {
+  align-items: center;
+  gap: 32px;
+  padding: 8px 4px;
+  /* Figma 223:18396 Frame 10663 — News は 1px #0d0d0e */
+  border-bottom: 1px solid var(--b-ink);
+}
+
+/* Recruit(暗色帯・Figma 223:18119 Product/Recruit Frame 10663)
+   ラベル「More Recruit」/ 下線 2px 白 */
+.textlink--under.under-ondark {
+  border-bottom: 2px solid var(--b-paper);
+  color: var(--b-paper);
+}
+
+.textlink--under .ub-arrow {
+  display: inline-flex;
+  width: 8px;
+  height: 7px;
+  flex: none;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.textlink--under .ub-arrow svg { width: 100%; height: 100%; }
+
+@media (hover: hover) {
+  .textlink--under:hover .ub-arrow { transform: translateX(4px); }
+}
+
+/* --- section eyebrow (B) --- */
+.b-eyebrow {
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 4px;
+  line-height: 1;
+  color: var(--b-caption);
+}
+
+.b-eyebrow--ondark {
+  color: var(--b-white-82);
+}
+
+.b-h2 {
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: 3.2px;
+  line-height: 1.5;
+}
+
+/* --- diagonal slash decoration (double slash "//") --- */
+.slash {
+  position: absolute;
+  width: 243px;
+  height: 305px;
+  pointer-events: none;
+  opacity: 1;
+  /* "draw" reveal: the stroke extends along its diagonal.
+     transform is owned by the scroll parallax (js/motion.js) */
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.8s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: clip-path, transform;
+}
+
+.slash.is-inview {
+  clip-path: inset(0 0 0 0);
+}
+
+.slash img {
+  width: 100%;
+  height: 100%;
+}
+
+/* slashDrift (time-based float) retired 2026-07-19 —
+   replaced by the scroll-linked diagonal parallax in js/motion.js */
+
+/* --- diagonal-clipped hero image (parallelogram slices) --- */
+.slash-hero {
+  position: absolute;
+  pointer-events: none;
+}
+
+.slash-hero .slice {
+  position: absolute;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(90px);
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 1.3s var(--ease-out-expo);
+}
+
+.slash-hero .slice img,
+.slash-hero .slice video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 2.2s var(--ease-out-expo);
+}
+
+.slash-hero.is-inview .slice {
+  opacity: 1;
+  transform: none;
+}
+
+.slash-hero.is-inview .slice img,
+.slash-hero.is-inview .slice video {
+  transform: scale(1);
+}
+
+.slash-hero.is-inview .s1 { transition-delay: 0.15s; }
+.slash-hero.is-inview .s2 { transition-delay: 0.32s; }
+.slash-hero.is-inview .s3 { transition-delay: 0.48s; }
+
+/* ============================================================
+   B-TOP
+   ============================================================ */
+
+/* ---------- hero ---------- */
+.bt-hero {
+  position: relative;
+  height: 720px;
+  background: var(--b-paper);
+  /* the top-right stripe (Vector 73) continues past x1440 in Figma:
+     the section box itself goes full-bleed (viewport width) so the
+     stripe can run to the screen edge, while overflow:hidden keeps
+     the cut invisible and the page free of horizontal overflow.
+     Children re-anchor via the same centering offset. */
+  width: max(100vw, 1440px);
+  margin-left: calc((1440px - max(100vw, 1440px)) / 2);
+  overflow: hidden;
+}
+
+.bt-hero .copy {
+  position: absolute;
+  left: calc(136px + (max(100vw, 1440px) - 1440px) / 2);
+  top: 216px;
+  width: 666px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 2;
+}
+
+.bt-hero h1 {
+  font-weight: 700;
+  font-size: 64px;
+  letter-spacing: 6.4px;
+  line-height: 1.5;
+}
+
+.bt-hero .lead {
+  font-size: 20px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+/* diagonal photo — 2 parallelogram bands per FV master 452:17850
+   (Union 452:16632). Every piece shows the same photo, offset so
+   the fragments read as one continuous image across the white gap. */
+.bt-hero .slash-hero {
+  left: calc((max(100vw, 1440px) - 1440px) / 2);
+  top: 0;
+  width: 1440px;
+  height: 720px;
+  /* 2026-07-23: 1440設計枠でクリップ。>1440px のビューポートで
+     スライスのはみ出し部(Figma未定義領域)が露出して写真ごとに
+     未被覆域=シルエットが変わって見えた症状の根治 */
+  overflow: hidden;
+}
+
+/* 組み上がり entrance: each piece slides in along its own diagonal
+   from --edx/--edy, lands with the mid-brake easing (visible arc),
+   staggered L→R in build order. Overrides the generic slice moves. */
+.bt-hero .slice {
+  opacity: 0;
+  transform: translate(var(--edx, 60px), var(--edy, -75px));
+  transition:
+    opacity 0.4s ease-out,
+    transform var(--edur, 1.1s) var(--ease-assemble);
+  transition-delay: var(--edelay, 0s);
+  will-change: transform, opacity;
+}
+
+/* FV redesign per master 452:17850: 2 congruent parallelogram bands
+   (Union 452:16632 fillGeometry, @562,69 top-frame = hero y −11),
+   each 838.18×589.08 sharing one local clip polygon; diagonal white
+   gap ≈40px between them; no thin stripes, no blue slash. */
+.bt-hero .p-a { left: 562px; top: 96.92px; width: 838.18px; height: 589.08px;
+  clip-path: polygon(430.31px 0, 838.18px 0, 407.86px 589.08px, 0 589.08px);
+  --edx: -199px; --edy: 275px;  --edur: 1.4s;  --edelay: 0s; }
+.bt-hero .p-b { left: 1088.82px; top: -11px; width: 838.18px; height: 589.08px;
+  clip-path: polygon(430.31px 0, 838.18px 0, 407.86px 589.08px, 0 589.08px);
+  --edx: 174px;  --edy: -219px; --edur: 1.05s; --edelay: 0.18s; }
+
+/* slideshow wipe polygons — 2026-07-23: ワイプ前縁は「ヒーロー座標系の
+   同一直線」を各スライスのローカル座標に変換した値(斜辺に平行、
+   移動量1320pxで同一)。delayも両者0のため、遷移中の任意の瞬間に
+   メインとスリットのワイプ縁が同じ絶対位置=別写真が覗かない */
+.bt-hero .p-a { --wipe-delay: 0s;
+  --wipe-from: polygon(1300px 0, 3000px 0, 3000px 589.08px, 869.69px 589.08px);
+  --wipe-to: polygon(-20px 0, 3000px 0, 3000px 589.08px, -450.31px 589.08px); }
+.bt-hero .p-b { --wipe-delay: 0s;
+  --wipe-from: polygon(852.01px 0, 3000px 0, 3000px 589.08px, 421.7px 589.08px);
+  --wipe-to: polygon(-467.99px 0, 3000px 0, 3000px 589.08px, -898.3px 589.08px); }
+
+/* B-9 fix: .ly layer state management was dropped during the B-7
+   hero rebuild → all 4 photos rendered at opacity 1 and the last in
+   DOM (daibutsu) always covered → "stuck on 大仏". Restored: only
+   is-cur (and the incoming is-next) show; the diagonal wipe swaps. */
+.bt-hero .slice .ly {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: 0;
+  will-change: clip-path;
+}
+
+.bt-hero .slash-hero:not(.is-js) .slice .ly-1 {
+  opacity: 1;
+  z-index: 1;
+}
+
+.bt-hero .slice .ly.is-cur { opacity: 1; z-index: 1; }
+.bt-hero .slice .ly.is-next { opacity: 1; z-index: 2; clip-path: var(--wipe-from); }
+
+.bt-hero .slice .ly.is-next.is-wipe {
+  clip-path: var(--wipe-to);
+  transition: clip-path var(--bhero-wipe) var(--ease-assemble);
+  transition-delay: var(--wipe-delay, 0s);
+}
+
+.bt-hero .slice img {
+  position: absolute;
+  max-width: none;
+  transform: none;
+}
+
+/* 2026-07-23: 写真の充填を全スライド共通に統一 — 画像ごとの個別
+   width/height/left/top(Figma実測rect)を撤去し、全画像を
+   「Unionマスク外接箱(hero絶対 562,-11 / 1365×697)と同一の共通
+   矩形 + object-fit: cover」で敷く。両スライスで同じ絶対矩形の
+   ため、スリットには常にメインと同じ画像の続きが覗く(1枚の
+   画像を2つの窓から見る構造)。transform-origin は共通矩形の
+   中心(同一絶対点)= ズームも両窓で連続 */
+/* 2026-07-23 トリミングをFigma 452:17850 の各フレーム実測rectに厳密
+   一致(写真配置=Figmaの写真別display rect、縦横比一致のため
+   歪みなし)。シルエットはコンテナ(slice)のclip-path+overflowと
+   .slash-hero の1440設計枠クリップで保証されるため、画像rectが
+   写真ごとに異なっても形は不変。両スライスで同一絶対座標=
+   スリットには常に同一画像の続き。transform-origin=写真中心
+   (両スライスで同一絶対点 → ズーム連続) */
+/* set 1 — 富士山と雲海 (1373×915) hero-abs(385,73): 山頂が上寄り中央 */
+.bt-hero .p-a .ly-1 img { width: 1373px; height: 915px; left: -177px; top: -23.92px; transform-origin: 686.5px 457.5px; }
+.bt-hero .p-b .ly-1 img { width: 1373px; height: 915px; left: -703.82px; top: 84px; transform-origin: 686.5px 457.5px; }
+
+/* set 2 — 都市の夜景 (1039×778) hero-abs(507,87) */
+.bt-hero .p-a .ly-2 img { width: 1039px; height: 778px; left: -55px; top: -9.92px; transform-origin: 519.5px 389px; }
+.bt-hero .p-b .ly-2 img { width: 1039px; height: 778px; left: -581.82px; top: 98px; transform-origin: 519.5px 389px; }
+
+/* set 3 — 円教寺の大仏 (1275×983) hero-abs(425,-24): 大仏が中央 */
+.bt-hero .p-a .ly-3 img { width: 1275px; height: 983px; left: -137px; top: -120.92px; transform-origin: 637.5px 491.5px; }
+.bt-hero .p-b .ly-3 img { width: 1275px; height: 983px; left: -663.82px; top: -13px; transform-origin: 637.5px 491.5px; }
+
+/* set 4 — 五重塔と富士山 (1285×857) hero-abs(221,-100): 塔が中央 */
+.bt-hero .p-a .ly-4 img { width: 1285px; height: 857px; left: -341px; top: -196.92px; transform-origin: 642.5px 428.5px; }
+.bt-hero .p-b .ly-4 img { width: 1285px; height: 857px; left: -867.82px; top: -89px; transform-origin: 642.5px 428.5px; }
+
+
+@keyframes heroZoomIn {
+  from { transform: scale(1); }
+  to   { transform: scale(var(--hero-zoom, 1.07)); }
+}
+
+.bt-hero .slash-hero.is-inview .slice img {
+  animation: heroZoomIn var(--hero-zoom-dur, 24s) var(--ease-zoom) forwards;
+}
+
+/* ---------- statement / product section ---------- */
+.bt-statement {
+  position: relative;
+  /* 2026-07-22: Figma 223:18119 実測 — オフィス帯 y1763(セクション
+     基準963)。More Productボタン下端867.3 → オフィス帯まで96px */
+  height: 963px;
+  background: var(--b-paper);
+  overflow: hidden;
+}
+
+.bt-statement .center {
+  position: absolute;
+  left: 303px;
+  top: 119px;
+  width: 858px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  text-align: center;
+}
+
+.bt-statement .center h2 {
+  font-weight: 700;
+  font-size: 40px;
+  letter-spacing: 4px;
+  line-height: 1.5;
+  width: 100%;
+}
+
+.bt-product {
+  position: absolute;
+  left: 137px;
+  top: 470px;
+  width: 723px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.bt-product .label-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 244px;
+}
+
+/* Figma 223:18132: 開発プロダクト は 24px(他セクションの .b-h2=32 と別) */
+.bt-product .label-group .b-h2 {
+  font-size: 24px;
+  letter-spacing: 2.4px;
+}
+
+.bt-product .body-group {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bt-product h3 {
+  font-weight: 700;
+  font-size: 40px;
+  letter-spacing: 2px;
+  line-height: 1.5;
+}
+
+.bt-product .biz {
+  width: 538px; /* 2026-07-22: Figma 223:18119 本文538×49(2行・自然折返し) */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bt-product .biz strong {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 1.6px;
+  line-height: 2;
+}
+
+.bt-product .biz p {
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  line-height: 2;
+}
+
+/* More Product CTA — 共有 .textlink--circ をそのまま使用(挙動は
+   News の More と同一)。flex列で伸びないよう配置指定のみ。
+   縦位置は Figma 実測: ボタンtop=847.3(セクション基準)固定。
+   本文2行化(下端814)後も同位置になるよう flex gap 40 との差分を
+   負マージンで相殺(Figmaの本文下端→ボタン間隔40.6px相当) */
+.bt-product > .textlink {
+  align-self: flex-start;
+  margin-top: -6.7px;
+}
+
+.bt-statement .slash-1 { left: 1236px; top: -34px; }
+.bt-statement .slash-2 { left: -122px; top: 358px; } /* Figma 223:18587 */
+
+.bt-mock {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* B-10(2026-07-22, Figma 452:15865): ノートPC2台の拡大モックに刷新。
+   Foodslabo 276×252 + gap14 + HotelsLabo 283×252(まとまり573×252、
+   セクション相対 @732,582・items-center)。各フレームは overflow:hidden
+   + 内部imgのFigmaクロップ%で見切れを再現。
+   インタラクションは tours360.jp の Service ラップトップカードを参考:
+   スクロールイン=静かな fade+rise(data-reveal、左0.3s/右0.45s の
+   0.15s時差)/ ホバー=カードがわずかに浮上+スケール、画像内も
+   微ズーム(2台独立・ease-out expo・バウンドなし)。 */
+.bt-laptops {
+  position: absolute;
+  /* 2026-07-22 調整: Figma B-TOP実測 @700,1390(セクション上端
+     y800基準で 700,590)。文字↔写真の余白を詰めた配置 */
+  left: 700px;
+  top: 590px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 2;
+}
+
+.bt-laptop {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.55s var(--ease-out-expo);
+  will-change: transform;
+}
+
+.bt-laptop-foods { width: 276px; height: 252px; }
+.bt-laptop-hotels { width: 283px; height: 252px; }
+
+.bt-laptop img {
+  position: absolute;
+  max-width: none;
+  transition: transform 0.6s var(--ease-out-expo);
+  will-change: transform;
+}
+
+/* Figma 452:17856 / 452:17859(補正版)の CROP imageTransform 再現 */
+.bt-laptop-foods img { width: 147.46%; height: 116.11%; left: -18.12%; top: -0.12%; }
+.bt-laptop-hotels img { width: 119.08%; height: 118.83%; left: -14.13%; top: -0.48%; }
+
+@media (hover: hover) {
+  .bt-laptop:hover { transform: translateY(-6px) scale(1.03); }
+  .bt-laptop:hover img { transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-laptop,
+  .bt-laptop img { transition: none; }
+  .bt-laptop:hover { transform: none; }
+  .bt-laptop:hover img { transform: none; }
+}
+
+/* device float loop removed 2026-07-20 (item6): mocks settle static after entrance */
+
+/* ---------- office band ---------- */
+.bt-office {
+  height: 514px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bt-office img {
+  width: 100%;
+  height: 130%;
+  object-fit: cover;
+  position: relative;
+  top: -15%;
+}
+
+/* ---------- recruit (dark) ---------- */
+.bt-recruit {
+  position: relative;
+  background: var(--b-ink);
+  color: var(--b-paper);
+  padding: 96px 134px;
+  overflow: hidden;
+}
+
+.bt-recruit .head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 1171px;
+}
+
+.bt-recruit .head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* B-5: Figma 223:18341 stacks the heading (1 line, full width, 40px)
+   above the body — not the old 2-column split. */
+.bt-recruit .rc-lead {
+  margin-top: 40px; /* Figma: 採用情報 y160 → heading y200 */
+}
+
+.bt-recruit .rc-lead h3 {
+  font-weight: 700;
+  font-size: 40px;
+  letter-spacing: 4px; /* 10% */
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.bt-recruit .rc-lead p {
+  margin-top: 19px; /* Figma: heading y200(+60) → body y279 */
+  width: 1102px;
+  font-size: 14px;
+  letter-spacing: 1.4px; /* 10% */
+  line-height: 2;
+}
+
+.bt-recruit .slash-3 {
+  left: 838px;
+  top: -202px;
+}
+
+/* ---------- business / company (Figma 308:22510 完全再現) ----------
+   構成: 見出し2行 + 5パネル(同一構造) + 進捗バーのみ。
+   イントロ写真カード/説明文/Global&Beyond特殊パネルはFigmaに存在
+   しないため削除。縦スクロール連動の横スクロールは維持。 */
+.bt-business {
+  position: relative;
+  background: #0d0d0e;
+  color: var(--b-paper);
+  height: calc(660px + var(--bb-travel, 1958px));
+}
+
+.bb-sticky {
+  position: sticky;
+  top: clamp(0px, calc(50vh - 330px), 200px);
+  height: 660px;
+  overflow: hidden;
+}
+
+/* 見出し: 左上に独立配置(パネルと重ならない) */
+.bb-head {
+  position: absolute;
+  left: 135px;
+  top: 96px;
+  z-index: 5;
+  width: 138px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bb-eyebrow {
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 4px;
+  line-height: 1;
+  color: var(--b-white-82);
+}
+
+.bb-head h2 {
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 2.4px;
+  line-height: 1.5;
+  color: var(--b-paper);
+}
+
+/* パネル群: 見出しブロック(h64)の 40px 下 = y200 */
+.bb-track {
+  position: absolute;
+  left: 135px;
+  top: 200px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  will-change: transform;
+}
+
+.bb-panel {
+  width: 600px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 写真枠 253px・上方向オフセットでクロップ */
+.bb-photo {
+  height: 253px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bb-photo img {
+  /* Figma: 599×450 の枠に FILL。素材の縦横比が異なるものが混在する
+     ため object-fit:cover で枠を満たし、--oy で上方向にクロップ */
+  width: 600px;
+  max-width: none;
+  height: 450.75px;
+  object-fit: cover;
+  position: relative;
+  top: var(--oy, 0px);
+}
+
+/* テキスト行: 左カラム573 + 矢印10×8 */
+.bb-cap {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.bb-cap-l {
+  width: 573px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bb-cap .city {
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.bb-cap .sub {
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  line-height: 1.5;
+  color: var(--b-white-72);
+}
+
+.bb-arrow {
+  display: inline-flex;
+  width: 13.33px;  /* Figma 308:22510 再実測(旧10×8) */
+  height: 11.67px;
+  flex: none;
+  color: var(--b-paper);
+  margin-top: 5px;
+}
+.bb-arrow svg { width: 100%; height: 100%; }
+
+/* 進捗バー: base 1328px @ (135,588) / bar 400px #4b7bff */
+.bb-progress {
+  position: absolute;
+  left: 135px;
+  top: 588px;
+  width: 1328px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.bb-progress .bar {
+  display: block;
+  width: 400px;
+  height: 1px;
+  background: var(--b-accent);
+  transform: translateX(0);
+  will-change: transform;
+}
+
+/* reduced-motion: 通常の縦フロー */
+@media (prefers-reduced-motion: reduce) {
+  .bt-business { height: auto; padding-bottom: 90px; }
+  .bb-sticky { position: static; height: auto; overflow: visible; }
+  .bb-head { position: static; padding: 96px 0 40px 135px; }
+  .bb-track {
+    position: static;
+    margin: 0 135px;
+    flex-wrap: wrap;
+    transform: none !important;
+  }
+  .bb-progress { display: none; }
+}
+
+/* ---------- news (B) ---------- */
+.bt-news {
+  background: var(--b-paper);
+  padding: 96px 134px;
+}
+
+.bt-news .head {
+  width: 1171px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.bt-news .head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bt-news .b-news-list {
+  width: 1171px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px; /* B-4: Figma 223:18396 = 行⇄罫線 40 (行ピッチ131) */
+}
+
+/* Figma 223:18396 Frame 103/104/105(2026-07-22 再実測)— 行 1171×50、
+   左右パディング無し: テキスト左端=罫線左端(x134)。日付列 85 +
+   gap 60 → 本文 x145(rel)。矢印ボックス(40×40)は右端から 26px
+   内側(Figma @1239 → 134+1105)。 */
+.b-news-row {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  width: 1171px;
+  padding: 0;
+  position: relative;
+}
+
+.b-news-row .date {
+  width: 85px;
+  flex: none;
+  font-family: var(--font-en);
+  line-height: 1;
+}
+
+.b-news-row .date .year {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 0.7px;
+  color: var(--b-caption);
+  transition: color var(--dur-micro) ease;
+}
+
+.b-news-row .date .md {
+  display: block;
+  margin-top: 8px;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.b-news-row .body {
+  width: 735px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  line-height: 1.5;
+}
+
+.b-news-row .body .cat {
+  font-weight: 700;
+}
+
+.b-news-row .body .txt {
+  white-space: nowrap;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+/* --- row hover: self-contained (the old adjacent-rule highlight is
+       retired — it could never respond identically on every row).
+       A faint ink wash fades in, the copy eases 2.5px right, and a
+       short deep-blue line slides out under the date. Identical on
+       all three rows. enter 0.35s / return 0.7s, expo. --- */
+.b-news-row {
+  position: relative;
+  transition: background-color 0.7s var(--ease-out-expo);
+}
+
+/* B-2改: ニュース行のブルーライン(青下線)を廃止。ホバーは本文が
+   わずかに右へ動くだけ(矢印スワップは item5 の .row-arrow が担当)。 */
+@media (hover: hover) {
+  .b-news-row:hover .body .txt {
+    transform: translateX(2.5px);
+    transition-duration: 0.35s;
+  }
+}
+
+/* --- 行末の矢印ボタン(Figma 223:18396 Frame 10689)---
+   箱 24×24 / bg #f0eee7 / radius 4、中に 8×7 の細線矢印(#0d0d0e)。
+   3行とも同一。
+
+   ホバー挙動は tours360.jp の NEWS 行を実測して設計:
+   同サイトは (a) 箱は動かさず色も反転させない (b) 箱の中で矢印を
+   overflow:hidden のマスクに入れ、複製と入れ替える (c) 行の下罫線を
+   scaleX(0→1) で左から引く (d) 行背景をごく薄く敷く、という構成。
+   本実装もこれに倣い、寸法はFigma・速度は本プロジェクトの
+   非対称(入り0.35s / 戻り0.7s・expo)に合わせている。
+   B-2ルール: 青の下線・青への色変化は使わない。 */
+.bn-arrow {
+  /* 2026-07-21 実測(Frame 10689): 塗り・角丸ボックス廃止(fillなし)。
+     40×40の透明ヒット領域に素の矢印 13.33×11.67(stroke 1.67)のみ */
+  width: 40px;
+  height: 40px;
+  flex: none;
+  margin-left: auto;
+  margin-right: 26px; /* Figma: 矢印箱右端 1279 = 罫線右端 1305 - 26 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-radius: 0;
+  color: var(--b-ink);
+}
+
+.bn-mask {
+  display: block;
+  width: 13.33px;
+  height: 11.67px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bn-mask svg {
+  position: absolute;
+  inset: 0;
+  width: 13.33px;
+  height: 11.67px;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+/* 2本目は待機位置(マスク左外、px固定) */
+.bn-mask svg + svg {
+  transform: translateX(-20px);
+}
+
+/* 行の下辺にインクの線を左から引く。区切り罫(.b-news-rule)は行間
+   40px 下にあり3行目には付かないため、そちらではなく「行自身の下辺」に
+   引く。これで3行とも完全に同じ挙動になる。 */
+.b-news-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--b-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .b-news-row:hover .bn-mask svg {
+    transform: translateX(20px);   /* 右へ抜ける */
+    transition-duration: 0.35s;
+  }
+  .b-news-row:hover .bn-mask svg + svg {
+    transform: translateX(0px);    /* 左から入り直す */
+    transition-duration: 0.35s;
+  }
+  .b-news-row:hover::after {
+    transform: scaleX(1);
+    transition-duration: 0.35s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-mask svg,
+  .b-news-row::after { transition: none; }
+  .b-news-row:hover .bn-mask svg,
+  .b-news-row:hover .bn-mask svg + svg,
+  .b-news-row:hover::after { transform: none; }
+  .b-news-row:hover .bn-mask svg + svg { transform: translateX(-20px); }
+}
+
+/* the separator rules stay static — no hover state */
+.b-news-rule {
+  height: 1px;
+  width: 1171px;
+  background: var(--b-line);
+}
+
+/* ============================================================
+   FOOTER (B)
+   ============================================================ */
+/* footer: shared .site-foot styles live in base.css (C-1). */
+
+
+/* ============================================================
+   B-ABOUT
+   ============================================================ */
+
+/* ---------- hero ---------- */
+.ba-hero {
+  position: relative;
+  /* 2026-07-22: Figma 236:17486 はコピー下端560→Hero下端624で64px余白。
+     実装はコピーが実フォントで516.4px(下端602.4)のため、同じ64px
+     余白を確保して 666px に(写真マスクの切り取りは .slash-hero 側で
+     従来の624px枠を維持)。以降のセクションはdelta分自然に下がる */
+  height: 666px;
+  background: var(--b-paper);
+  overflow: hidden;
+}
+
+.ba-hero .copy {
+  position: absolute;
+  left: 136px;
+  top: 86px;
+  width: 522px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  z-index: 2;
+}
+
+/* 2026-07-22 拡大: Figma 236:17487 実測(Lato Bold 20 / Noto Sans JP
+   Bold 48 lh126% ls5% / 本文 16 lh180% ls10%、幅 490/522、gap 8/40) */
+.ba-hero .title {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 490px;
+  letter-spacing: 4px;
+}
+
+.ba-hero .title h1 {
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1.26;
+  letter-spacing: 2.4px; /* Figma: 5% of 48 */
+}
+
+.ba-hero .body {
+  font-size: 16px;
+  letter-spacing: 1.6px; /* Figma: 10% */
+  line-height: 1.8;
+}
+
+.ba-hero .body p + p {
+  margin-top: 19.2px; /* 段落間の空白行 lh120% = 16×1.2 */
+}
+
+/* B-7: b-about hero silhouette per master 236:17486 — 2 pieces:
+   Vector 82 (parallelogram @515,28) + Vector 83 (wider stripe @977,0).
+   Photo (渋谷交差点) abs (515,-18) 992×664, kept; only outline changed. */
+.ba-hero .slash-hero {
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 624px;
+  overflow: hidden; /* Hero拡張(666px)後も写真の切り取りは従来の624px枠 */
+}
+
+.ba-hero .slice {
+  position: absolute;
+}
+
+.ba-hero .slice img,
+.ba-hero .slice video {
+  position: absolute;
+  max-width: none;
+  width: 992px;
+  height: 664px;
+  object-fit: cover;
+}
+
+.ba-hero .p-main {
+  left: 515px;
+  top: 28px;
+  width: 845.5px;
+  height: 599.5px;
+  clip-path: polygon(414.5px 599.5px, 845.5px 0, 440.5px 0, 0 599.5px);
+}
+.ba-hero .p-main img,
+.ba-hero .p-main video { left: 0; top: -46px; }
+
+.ba-hero .p-wide {
+  left: 977px;
+  top: 0;
+  width: 506px;
+  height: 599.5px;
+  clip-path: polygon(75px 599.5px, 506px 0, 432px 0, 0 599.5px);
+}
+.ba-hero .p-wide img,
+.ba-hero .p-wide video { left: -462px; top: -18px; }
+
+/* ---------- why (dark) ---------- */
+.ba-why {
+  position: relative;
+  background: var(--b-ink);
+  color: var(--b-paper);
+  padding: 96px 134px 132px; /* Figma 236:17499: 内容末端1678/枠1810 */
+  overflow: hidden;
+}
+
+.ba-why .inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* 2026-07-22: 子要素の個別マージンでFigma yに合わせる */
+}
+
+.ba-why h2 {
+  font-weight: 700;
+  font-size: 40px;
+  letter-spacing: 4px;
+  line-height: 1.26;
+}
+
+.ba-why .stat-row {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 60px; /* Figma 236:17504: 数字306 → note x366 */
+}
+
+.ba-why .num {
+  font-weight: 700;
+  font-size: 64px;
+  letter-spacing: 0.88px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.ba-why .stat-note {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.32px;
+  line-height: 1.6;
+}
+
+.ba-why .stat-body {
+  margin-top: 24px;
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  line-height: 2;
+}
+
+/* 2026-07-22 修正: Figma 437:14995 実測は 本文下端344 → 1.8倍
+   ラベル409(gap 65px)。旧-57pxはラベルが本文に69px食い込むため
+   +77px に(=gap 65px、rows以降は同deltaで自動的に下がる) */
+.ba-why .gc { margin-top: 77px; }
+.ba-why .stat-body { position: relative; z-index: 1; }
+
+.ba-why .rows {
+  margin-top: 134px; /* グラフv2末端902(315+587) → rows 1036(437:12302) */
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+}
+
+.ba-why .row {
+  display: flex;
+  align-items: center;
+  gap: 58px;
+}
+
+.ba-why .row .text {
+  flex: 1;
+}
+
+.ba-why .row h3 {
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.24px;
+  line-height: 1.5; /* Figma: 「日本の食・宿泊〜」= 150% */
+  margin-bottom: 24px;
+}
+
+/* Figma: 「食・宿泊業界の人手不足〜」のみ 180%(437系 実測どおり) */
+.ba-why .row:last-child h3 { line-height: 1.8; }
+
+.ba-why .row p {
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  line-height: 2;
+}
+
+.ba-why .row p + p {
+  margin-top: 16.8px; /* 段落間の空白行 lh120% = 14×1.2 */
+}
+
+.ba-why .row .ph {
+  width: 517px;
+  height: 253px;
+  flex: none;
+  overflow: hidden;
+}
+
+/* Figma: row1 はテキストと画像が上端揃え・画像258、row2 は中央揃え・253 */
+.ba-why .row:first-child { align-items: flex-start; }
+.ba-why .row:first-child .ph { height: 258px; }
+
+.ba-why .row .ph img {
+  width: 100%;
+  height: 140%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.ba-why .slash-a { left: -122px; top: auto; bottom: -140px; }
+.ba-why .slash-b { left: 1083px; top: -71px; }
+
+/* ---------- message ---------- */
+.ba-message {
+  position: relative;
+  height: 846px;
+  overflow: hidden;
+}
+
+.ba-message .bg {
+  position: absolute;
+  inset: 0;
+}
+
+/* asset is pre-cropped to the Figma 1440x846 framing at 2x */
+.ba-message .bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ba-message .copy {
+  position: absolute;
+  left: 137px;
+  top: 150px;
+  width: 555px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ba-message .eyebrow {
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 3.2px;
+  line-height: 1;
+  color: var(--b-caption);
+}
+
+.ba-message h2 {
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 40px;
+  letter-spacing: 4px;
+  line-height: 1.26;
+}
+
+.ba-message .body {
+  margin-top: 40px;
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  line-height: 2;
+}
+
+.ba-message .body p + p {
+  margin-top: 16.8px; /* 段落間の空白行 lh120% = 14×1.2 */
+}
+
+.ba-message .sign {
+  position: absolute;
+  left: 783px;
+  top: 687px;
+  font-size: 14px;
+  letter-spacing: 0.42px;
+  line-height: 2;
+}
+
+/* ============================================================
+   FULL-BLEED BACKGROUNDS
+   Content stays on the 1440px grid; only the band backgrounds
+   extend to the viewport edges. Color bands use side box-shadows
+   (offset 1439px so they overlap the section by 1px — no seams,
+   painted outside the box so overflow:hidden never clips them).
+   Photo bands widen their own box via margin, not transform,
+   so parallax/mask-img transforms stay untouched.
+   ============================================================ */
+.bt-hero,
+.bt-statement,
+.bt-news,
+.ba-hero {
+  box-shadow: 1439px 0 0 var(--b-paper), -1439px 0 0 var(--b-paper);
+}
+
+.b-footer {
+  box-shadow: 1439px 0 0 var(--b-footer), -1439px 0 0 var(--b-footer);
+}
+
+.bt-recruit,
+.bt-business,
+.ba-why,
+.b-footer--ink {
+  box-shadow: 1439px 0 0 var(--b-ink), -1439px 0 0 var(--b-ink);
+}
+
+.bt-office {
+  width: 100vw;
+  /* 同上(A案 .at-office .photo と同一の見切れ対策) */
+  margin-left: min(0px, calc((1440px - 100vw) / 2));
+}
+
+/* ba-message: the bg photo band bleeds; the section no longer
+   needs to clip (bg img is contained by the bg box itself) */
+.ba-message {
+  overflow: visible;
+}
+
+.ba-message .bg {
+  left: calc((1440px - 100vw) / 2);
+  right: calc((1440px - 100vw) / 2);
+}
+
+/* ============================================================
+   B案 MOTION PACK (2026-07-19)
+   Splash (b-top) / blue line sweep / carousel slide-in /
+   ba-why row approach / crisper tempo. Blue is used only
+   "in motion" (sweep, wipe, hover) — never as a surface.
+   ============================================================ */
+:root {
+  --dur-reveal: 0.9s; /* B pages: slightly crisper than A (1.1s) */
+  --splash-in: 0.45s;
+  --splash-hold: 0.3s;
+  --splash-shine: 1.1s;
+  --splash-wipe: 0.55s;
+  --bsplash-reveal: 0.9s;
+  --splash-out: 0.4s;
+  --shine-intensity: 0.75;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 組み上がり: sharp start, mid-brake to show the arc, quiet landing */
+  --ease-assemble: cubic-bezier(0.22, 0.61, 0.24, 1);
+  /* hero 寄り (slow zoom-in) */
+  --hero-zoom: 1.07;
+  --hero-zoom-dur: 24s;
+  --ease-zoom: cubic-bezier(0.33, 0, 0.2, 1);
+  /* hover: ink sunk one step (案a nav hover) */
+  --b-ink-soft: #46464e;
+  /* hero slideshow: interval per photo / diagonal wipe length */
+  --bhero-interval: 7s;
+  --bhero-wipe: 1s;
+}
+
+/* --- brand splash (B skin) --- */
+.brand-splash--b {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #fbfaf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity var(--splash-out) var(--ease-out-soft);
+}
+
+.brand-splash--b.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.brand-splash--b .splash-word {
+  position: relative;
+  /* Figma 142:7821: アウトライン化ロゴ 665.12×71.47(ヘッダーSVGと
+     同一字形の拡大)。テキスト+Inter は誤りだったためSVGに差し替え */
+  width: 665.12px;
+  height: 71.47px;
+}
+
+/* 2026-07-23: L→R clip reveal は U〜A(+G)の .word-rest だけに適用
+   (CはclipレイヤーからC単独で分離し、バウンドで出現)。
+   上下-6%逃がし・右-8%オーバーシュートの語彙は従来どおり */
+.brand-splash--b .word-rest {
+  clip-path: inset(-6% 100% -6% 0);
+  transition: clip-path var(--bsplash-reveal) var(--ease-out-expo);
+  will-change: clip-path;
+}
+
+.brand-splash--b.is-in .word-rest {
+  clip-path: inset(-6% -8% -6% 0);
+}
+
+/* C(2026-07-23 改): 縦の跳ねを廃止 — 位置固定のまま、is-pop で
+   scale 100%→130%→100% を holon級のなめらかな ease-in-out 系で
+   「ふわっと」1回だけ(カクッと止めない)。出現は静かなフェードのみ */
+.brand-splash--b .lc-wrap {
+  opacity: 0;
+  will-change: opacity;
+}
+
+.brand-splash--b.is-in .lc-wrap {
+  opacity: 1;
+  transition: opacity 0.45s ease-out;
+}
+
+.brand-splash--b.is-pop .splash-word .lc-path {
+  /* すーっと滑らかに: 尺を1.1sに伸ばし、より柔らかいease-in-outで */
+  animation: cSoftPop 1.1s cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+
+@keyframes cSoftPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.07); } /* ごくさりげなく(〜107%) */
+  100% { transform: scale(1); }   /* すーっと戻る(オーバーシュートなし) */
+}
+
+.brand-splash--b .splash-logo-b {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* 2026-07-23: SVGのデフォルトoverflow:hiddenだとCのバウンド
+     (viewBox外 ±0.55em相当)が上下で欠けるため解除。
+     U〜Aのrevealは .word-rest のclip-pathが担うので影響なし */
+  overflow: visible;
+}
+
+
+/* --- C: a single quiet color crossfade, ink → brand blue.
+       挙動は従来どおり(着地後にCだけ静かに点灯)。色はロゴ正の
+       #1539a9(--b-logo-c)に是正。 --- */
+.brand-splash--b .splash-word .lc-path {
+  transform-box: fill-box; /* 自身の中心基準で拡縮(位置は不動) */
+  transform-origin: center;
+  transform: scale(1);
+  fill: #0d0d0e;
+  /* 膨らみ(cSoftPop)と同期して黒→#1539a9へじんわり */
+  transition: fill 0.6s ease-out;
+}
+
+.brand-splash--b.is-lit .splash-word .lc-path {
+  fill: var(--b-logo-c);
+}
+
+
+
+/* (blue word-slash bar removed 2026-07-22: the splash shows only the
+   clip-path logo reveal + C lighting blue — no slash symbol at all.
+   exit slash wipe was already removed 2026-07-20.) */
+
+/* --- blue line sweep: runs once L→R before dark-section heads --- */
+.b-linesweep {
+  position: absolute;
+  left: 0;
+  top: -20px;
+  width: 160px;
+  height: 2px;
+  background: var(--b-accent-deep);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.bt-recruit .head {
+  position: relative;
+}
+
+.ba-why .inner > div:first-child {
+  position: relative;
+}
+
+.bt-recruit .head.is-inview .b-linesweep,
+.ba-why .inner > div:has(> h2.is-inview) .b-linesweep {
+  animation: bLineSweep 0.6s var(--ease-out-expo) both;
+}
+
+@keyframes bLineSweep {
+  0% { transform: translateX(0); opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translateX(720px); opacity: 0; }
+}
+
+/* --- carousel panels: slide in from the right (stagger kept) --- */
+.carousel-scroller > * {
+  transform: translateX(48px);
+}
+
+.carousel-scroller.is-inview > * {
+  transform: none;
+}
+
+/* --- progress bar: grows 0 → current on first appearance --- */
+.progress-bar {
+  transition: transform 0.8s var(--ease-out-expo);
+}
+
+/* --- ba-why rows: text and photo approach from both sides --- */
+.ba-why .row .text[data-reveal] {
+  transform: translateX(-24px);
+}
+
+.ba-why .row .text[data-reveal].is-inview {
+  transform: none;
+}
+
+.ba-why .row .ph {
+  transform: translateX(24px);
+  transition:
+    clip-path var(--dur-mask) var(--ease-in-out-circ),
+    transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.ba-why .row .ph.is-inview {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-splash--b {
+    display: none;
+  }
+
+  .slash {
+    clip-path: none;
+    transform: none;
+  }
+
+  /* hero pieces: static Figma composition, no assemble / no zoom */
+  .bt-hero .slice {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .bt-hero .slash-hero.is-inview .slice img {
+    animation: none;
+  }
+
+  .b-linesweep {
+    animation: none;
+  }
+
+  .carousel-scroller > *,
+  .ba-why .row .text[data-reveal],
+  .ba-why .row .ph {
+    transform: none;
+  }
+
+  .progress-bar {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   B案 MOTION PACK 2 — 指針適用の追補 (2026-07-19)
+   ============================================================ */
+
+/* Message: 背景写真はゆっくり大きく→定位置(レイヤー速度差・指針4)。
+   スケールは内側のimgに掛け、コンテナでクリップして横溢れゼロ。
+   テキストは copy 側の data-delay で遅れて続く */
+.ba-message .bg[data-reveal] {
+  transform: none; /* cancel the base rise — this layer only fades */
+  overflow: hidden;
+}
+
+.ba-message .bg[data-reveal] img {
+  transform: scale(1.045);
+  transition: transform 1.6s var(--ease-out-expo);
+}
+
+.ba-message .bg[data-reveal].is-inview img {
+  transform: scale(1);
+}
+
+/* Statement: About us リンクは遅れて「小さく」入る(小要素16px・指針7) */
+.bt-statement .textlink[data-reveal] {
+  transform: translateY(16px);
+}
+
+.bt-statement .textlink[data-reveal].is-inview {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ba-message .bg[data-reveal],
+  .bt-statement .textlink[data-reveal] {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   FOCUS VISIBILITY (B) — branded ring, no UA default blue
+   ============================================================ */
+.b-page :focus {
+  outline: none;
+}
+
+.b-page :focus-visible {
+  outline: 2px solid var(--b-accent-deep);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* dark surfaces get the brighter accent for contrast */
+.b-page .bt-recruit :focus-visible,
+.b-page .b-footer :focus-visible,
+.b-page .ba-hero :focus-visible {
+  outline-color: var(--b-accent);
+}
+
+/* ---------- inbound chart (Figma 236:17483 実測) ----------
+   Actual = #e2e2e3 / Forecast = #112153(すべて塗り・点線廃止)。
+   テキスト・線・×1.8 は #fbfaf8。ジオメトリは base.css と共通。 */
+.b-page .ic-bar.ic-actual { background: #e2e2e3; }
+.b-page .ic-bar.ic-forecast { background: #112153; }
+.b-page .ic-baseline { background: var(--b-white-16); }
+
+.b-page .ic-legend { color: var(--b-paper); }
+.b-page .ic-legend .ic-key-a { background: #e2e2e3; }
+.b-page .ic-legend .ic-key-f { background: #112153; }
+
+.b-page .ic-anno { color: var(--b-paper); }
+.b-page .ic-x18-line { background: var(--b-paper); }
+.b-page .ic-x18-label { color: var(--b-paper); }
+.b-page .ic-years { color: var(--b-white-60); }
+
+/* ============================================================
+   B案フッター v1 復帰(Figma 409:10130・2026-07-22)
+   ・レイアウトは base.css の共有 .site-foot + .b-page 上書きが正
+   ・v2(375:11654 SNS入り)は撤去。A案フッターへは不干渉
+   ・CUOLEGA ロゴタイプは #111112 のウォーターマーク(Figma実測)
+   ============================================================ */
+.b-page .site-foot .foot-logo {
+  color: #fbfaf8; /* Figma 447:15674: B案ロゴは #fbfaf8(旧409の暗色WM廃止) */
+}

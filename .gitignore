@@ -1,0 +1,16 @@
+# Local Netlify folder(サイトIDなどローカル固有の状態が入るためコミットしない)
+.netlify
+
+# macOS
+.DS_Store
+**/.DS_Store
+# Zip解凍時に生成されるリソースフォーク(実体のない付随ファイル)
+__MACOSX/
+**/__MACOSX/
+._*
+
+# 他社の公式ブランド素材パック(Facebook / YouTube / note / X / richka)。
+# サイトからは一切参照していない未使用ファイルで、かつ各社の規約上
+# 再配布が制限されるのが通例のため、公開リポジトリには含めない。
+# ローカルには残るのでプレビュー動作には影響しない。
+assets/brand-icons/

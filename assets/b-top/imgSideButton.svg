@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 18.31 18.9785" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Side Button">
+<path id="Volume Up" fill-rule="evenodd" clip-rule="evenodd" d="M0.796854 0.10469C1.00065 0.295361 10.9601 10.5832 18.0207 17.8918C18.2064 18.0948 18.235 18.2664 18.2589 18.3668C18.358 18.7846 18.3197 18.9785 18.0857 18.9785L0 0.413208C0 0.184973 0.491163 -0.181315 0.796854 0.10469Z" fill="url(#paint0_linear_0_538)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_538" x1="-9.67399" y1="9.64537" x2="8.13661" y2="28.2893" gradientUnits="userSpaceOnUse">
+<stop stop-color="#657771"/>
+<stop offset="0.0227345" stop-color="#03120D"/>
+<stop offset="0.071254" stop-color="#7A8D87"/>
+<stop offset="0.941383" stop-color="#A2B3AE"/>
+<stop offset="0.97803" stop-color="#061510"/>
+<stop offset="1" stop-color="#A1B3AC"/>
+</linearGradient>
+</defs>
+</svg>
