@@ -14,8 +14,13 @@ cleanup() { rm -rf "$TMP"; }
 trap cleanup EXIT
 
 echo "==> $SRC を一時ディレクトリにコピー: $TMP"
+# .wrangler は Cloudflare の account.name(メールアドレスを含む)が入るため必ず除外。
+# assets/brand-icons は他社の公式ブランド素材パックで、サイトからは未参照。
+# 再配布を避けるため公開対象に含めない(.gitignore と同じ方針)。
 rsync -a --exclude='.netlify' --exclude='.DS_Store' --exclude='.git' \
-  --exclude='scripts' --exclude='*.md' "$SRC/" "$TMP/"
+  --exclude='scripts' --exclude='*.md' \
+  --exclude='.wrangler' --exclude='__MACOSX' --exclude='._*' \
+  --exclude='assets/brand-icons' "$SRC/" "$TMP/"
 
 echo "==> index.html から内部レビュー用マーカーを除去"
 perl -pi -e 's/<title>\[INTERNAL\] /<title>/' "$TMP/index.html"
@@ -52,6 +57,10 @@ if grep -rn "PROD-REPLACE\|PROD-STRIP" "$TMP"/*.html; then
 fi
 if grep -rn "aptitude-logos\|10th Anniversary" "$TMP/index.html"; then
   echo "!! 本番に出さないはずのコンテンツが残っています。" >&2; FAIL=1
+fi
+# 認証情報・第三者素材が紛れ込んでいないか(公開ディレクトリ全体を走査)
+if find "$TMP" \( -name '.wrangler' -o -name 'brand-icons' -o -name '*.pem' -o -name '.env*' \) -print | grep .; then
+  echo "!! 公開してはいけないファイルが含まれています。" >&2; FAIL=1
 fi
 [ "$FAIL" -eq 0 ] || { echo "デプロイを中止します。" >&2; exit 1; }
 echo "   OK: マーカー・非公開コンテンツとも検出されませんでした。"
