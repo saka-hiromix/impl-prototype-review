@@ -24,12 +24,37 @@ perl -pi -e 's{\s*<span class="internal-tag">Internal</span>}{}' "$TMP/index.htm
 # (個々のセレクタ名に依存しないので、タグのデザインを変えても壊れない)
 perl -0777 -pi -e 's{\s*/\* INTERNAL-ONLY:START.*?INTERNAL-ONLY:END \*/}{}s' "$TMP/index.html"
 
+echo "==> 本番では出さないセクションを処理"
+# (1) 適性検査ロゴ6案 → 空パネル3枚に差し替え
+read -r -d '' EMPTY_GRID <<'HTML' || true
+      <div class="logo-grid">
+        <div class="pane pane-empty"></div>
+        <div class="pane pane-empty"></div>
+        <div class="pane pane-empty"></div>
+      </div>
+HTML
+export EMPTY_GRID
+perl -0777 -pi -e '
+  BEGIN { $g = $ENV{EMPTY_GRID} }
+  s{[ \t]*<!-- PROD-REPLACE:START.*?PROD-REPLACE:END -->}{$g}s
+' "$TMP/index.html"
+
+# (2) 10th Anniversary Rebranding セクションを丸ごと除去
+perl -0777 -pi -e 's{\s*<!-- PROD-STRIP:START.*?PROD-STRIP:END -->}{}s' "$TMP/index.html"
+
 echo "==> 除去後の確認(ここで何か出力されたら中断)"
+FAIL=0
 if grep -rn "INTERNAL\]\|internal-tag" "$TMP"/*.html; then
-  echo "!! Internalマーカーが除去しきれていません。デプロイを中止します。" >&2
-  exit 1
+  echo "!! Internalマーカーが残っています。" >&2; FAIL=1
 fi
-echo "   OK: マーカーは検出されませんでした。"
+if grep -rn "PROD-REPLACE\|PROD-STRIP" "$TMP"/*.html; then
+  echo "!! 本番用マーカーが残っています。" >&2; FAIL=1
+fi
+if grep -rn "aptitude-logos\|10th Anniversary" "$TMP/index.html"; then
+  echo "!! 本番に出さないはずのコンテンツが残っています。" >&2; FAIL=1
+fi
+[ "$FAIL" -eq 0 ] || { echo "デプロイを中止します。" >&2; exit 1; }
+echo "   OK: マーカー・非公開コンテンツとも検出されませんでした。"
 
 echo "==> Netlifyへデプロイ($TMP から)"
 export PATH="$HOME/.local/node/bin:$PATH"

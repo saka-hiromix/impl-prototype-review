@@ -432,6 +432,8 @@
          画像はFigmaの実体がベクターでないため3x書き出しのPNG。 -->
     <section class="logos stage stage-3" aria-label="適性検査 Logomark / Logotype">
       <h2>適性検査 Logomark / Logotype</h2>
+      <!-- PROD-REPLACE:START — 本番では6案を出さず、空パネル3枚に差し替える
+           (scripts/deploy-production.sh が下記ブロックを空グリッドへ置換) -->
       <div class="logo-grid">
         <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a1-cuoport-italic.png?v=280" width="178" height="67" alt="適性検査ロゴ案 Cuoport(イタリック)" /></div>
         <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a2-cuolabo-italic.png?v=280" width="178" height="67" alt="適性検査ロゴ案 Cuolabo(イタリック)" /></div>
@@ -442,8 +444,11 @@
         <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b2-cuolabo.png?v=280" width="178" height="76" alt="適性検査ロゴ案 Cuolabo(正体)" /></div>
         <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b3-cuoshiken.png?v=280" width="236" height="67" alt="適性検査ロゴ案 Cuo適性検査(正体)" /></div>
       </div>
+      <!-- PROD-REPLACE:END -->
     </section>
 
+    <!-- PROD-STRIP:START — 本番では非公開のセクション
+         (scripts/deploy-production.sh が START〜END を丸ごと除去) -->
     <!-- ============ 10th Anniversary Rebranding(素材待ち) ============
          Figma 666:11564。中身が未確定のため、既存と同じ寸法の
          空パネル3枚のみを置く。 -->
@@ -455,6 +460,7 @@
         <div class="pane pane-empty"></div>
       </div>
     </section>
+    <!-- PROD-STRIP:END -->
   </div>
 
   <!-- ============ Design concept モーダル ============ -->
