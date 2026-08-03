@@ -67,6 +67,10 @@
     background: var(--pane);
     border-radius: 12px;
     padding: 44px 32px 40px;
+    /* Figma実測272px。中身の高さはフォント読み込み状況で267.5〜272pxと
+       揺れ、その差がセクション位置のズレとして下へ波及するため明示する
+       (.logo-grid .pane の height:272px と同じ考え方)。 */
+    min-height: 272px;
   }
   /* C案カードはハブ上では A/B と同トーン(緑・左ボーダーなし)。
      エメラルドは実ページ c-top/c-about のアクセントとしてのみ使用。 */
@@ -408,9 +412,9 @@
     <section class="logos stage stage-3" aria-label="Corporate Logomark / Logotype">
       <h2>Corporate Logomark / Logotype</h2>
       <div class="logo-grid">
-        <a class="pane pane-1" href="logo-detail-1.html"><img src="assets/logo-v2/a-mark.svg?v=280" alt="ロゴマーク案1" /></a>
-        <a class="pane pane-2" href="logo-detail-2.html"><img src="assets/logo-v2/b-mark.svg?v=280" alt="ロゴマーク案2" /></a>
-        <a class="pane pane-3" href="logo-detail-3.html"><img src="assets/logo-v2/c-mark.svg?v=280" alt="ロゴマーク案3" /></a>
+        <a class="pane pane-1" href="logo-detail-1.html"><img src="assets/logo-v2/a-mark.svg?v=281" alt="ロゴマーク案1" /></a>
+        <a class="pane pane-2" href="logo-detail-2.html"><img src="assets/logo-v2/b-mark.svg?v=281" alt="ロゴマーク案2" /></a>
+        <a class="pane pane-3" href="logo-detail-3.html"><img src="assets/logo-v2/c-mark.svg?v=281" alt="ロゴマーク案3" /></a>
       </div>
     </section>
 
@@ -432,19 +436,16 @@
          画像はFigmaの実体がベクターでないため3x書き出しのPNG。 -->
     <section class="logos stage stage-3" aria-label="適性検査 Logomark / Logotype">
       <h2>適性検査 Logomark / Logotype</h2>
-      <!-- PROD-REPLACE:START — 本番では6案を出さず、空パネル3枚に差し替える
-           (scripts/deploy-production.sh が下記ブロックを空グリッドへ置換) -->
       <div class="logo-grid">
-        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a1-cuoport-italic.png?v=280" width="178" height="67" alt="適性検査ロゴ案 Cuoport(イタリック)" /></div>
-        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a2-cuolabo-italic.png?v=280" width="178" height="67" alt="適性検査ロゴ案 Cuolabo(イタリック)" /></div>
-        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a3-cuoshiken-italic.png?v=280" width="240" height="67" alt="適性検査ロゴ案 Cuo適性検査(イタリック)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a1-cuoport-italic.png?v=281" width="178" height="67" alt="適性検査ロゴ案 Cuoport(イタリック)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a2-cuolabo-italic.png?v=281" width="178" height="67" alt="適性検査ロゴ案 Cuolabo(イタリック)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a3-cuoshiken-italic.png?v=281" width="240" height="67" alt="適性検査ロゴ案 Cuo適性検査(イタリック)" /></div>
       </div>
       <div class="logo-grid logo-grid--row2">
-        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b1-cuoport.png?v=280" width="176" height="75" alt="適性検査ロゴ案 Cuoport(正体)" /></div>
-        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b2-cuolabo.png?v=280" width="178" height="76" alt="適性検査ロゴ案 Cuolabo(正体)" /></div>
-        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b3-cuoshiken.png?v=280" width="236" height="67" alt="適性検査ロゴ案 Cuo適性検査(正体)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b1-cuoport.png?v=281" width="176" height="75" alt="適性検査ロゴ案 Cuoport(正体)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b2-cuolabo.png?v=281" width="178" height="76" alt="適性検査ロゴ案 Cuolabo(正体)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b3-cuoshiken.png?v=281" width="236" height="67" alt="適性検査ロゴ案 Cuo適性検査(正体)" /></div>
       </div>
-      <!-- PROD-REPLACE:END -->
     </section>
 
     <!-- PROD-STRIP:START — 本番では非公開のセクション
