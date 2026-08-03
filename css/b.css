@@ -6,6 +6,8 @@
 body.b-page {
   background: var(--b-paper);
   color: var(--b-ink);
+  /* ヘッダーロゴの頭文字C用。スプラッシュ点灯後の色と同値 */
+  --b-logo-c: #1539a9;
 }
 
 /* Figma comps place the B header in flow — offset the page under the fixed header */
@@ -35,9 +37,15 @@ body.b-page ::selection {
 /* nav hover (案a): the ink sinks one step while a deep-blue
    underline slides in — blue works as a line, never as filled text.
    enter 0.4s / return 0.7s (asymmetric, expo). */
-/* グロナビ ロゴ: Figma正のSVG(assets/shared/logoCuolegaB.svg、
-   132×14.185、C=#1539A9 / 本体=#0D0D0E は SVG内の塗りをそのまま使用。
-   テキスト+CSS再現(.logo-word/.lc)は 2026-07-21 に廃止)。 */
+/* グロナビ ロゴ: base.css の .header-logo .logo-word(Chillax 600 / 20px /
+   letter-spacing 6.08px)をA/C案と共通で使い、頭文字Cだけ .lc で青くする。
+   以前は assets/shared/logoCuolegaB.svg を <img> で参照していたが、
+   同ファイルはロゴ詳細ページ対応時にロックアップ用の大きいワードマーク
+   (449×73・字間が詰まった書体)へ差し替わっており、ヘッダーの
+   132×14.185枠に合わなくなったためテキスト実装に戻した(2026-07-29)。 */
+.site-header--b .header-logo .logo-word .lc {
+  color: var(--b-logo-c);
+}
 .site-header--b .header-nav a {
   transition: color 0.7s var(--ease-out-expo);
 }

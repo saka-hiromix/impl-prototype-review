@@ -67,6 +67,10 @@
     background: var(--pane);
     border-radius: 12px;
     padding: 44px 32px 40px;
+    /* Figma実測272px。中身の高さはフォント読み込み状況で267.5〜272pxと
+       揺れ、その差がセクション位置のズレとして下へ波及するため明示する
+       (.logo-grid .pane の height:272px と同じ考え方)。 */
+    min-height: 272px;
   }
   /* C案カードはハブ上では A/B と同トーン(緑・左ボーダーなし)。
      エメラルドは実ページ c-top/c-about のアクセントとしてのみ使用。 */
@@ -169,9 +173,14 @@
      見出し→中身の余白 28px */
   .designs h2,
   .logos h2 {
-    font-family: "Inter", sans-serif;
+    /* 日本語(適性検査)を含む見出しがあるため Noto Sans JP をフォールバックに置く。
+       欧字は先頭のInterが当たるので他セクションと同じ字面のまま。 */
+    font-family: "Inter", "Noto Sans JP", sans-serif;
     font-weight: 600;
     font-size: 12px;
+    /* Figma実測(587:12425)どおり15px固定。未指定だと日本語を含む行だけ
+       行高が18pxになり、セクションが3px高くなってFigmaと不一致になる。 */
+    line-height: 15px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     margin-bottom: 28px;
@@ -219,6 +228,17 @@
     width: 90px;
     height: 90px;
     transform: translate(calc(-50% - 0.33px), -50%) scale(var(--pane-img-scale));
+  }
+
+  /* --- 適性検査ロゴ(3列×2段) --- */
+  /* 段間28px(Figma 587:12424 実測: 1段目y=43+272 → 2段目y=343) */
+  .logo-grid--row2 { margin-top: 28px; }
+  /* ホバーのズームはコーポレートロゴ(.pane-1/2/3)と同一挙動にする。
+     --pane-img-scale(通常1.02 / ホバー1.08)と transition は上の共通ルール由来。
+     画像はHTMLのwidth/height実寸で中央配置。3x書き出しなので1.08倍でも
+     実効2.7x相当が残り、拡大しても滲まない。 */
+  .logo-grid .pane-apt img {
+    transform: translate(-50%, -50%) scale(var(--pane-img-scale));
   }
 
   /* --- Design concept モーダル --- */
@@ -392,26 +412,14 @@
     <section class="logos stage stage-3" aria-label="Corporate Logomark / Logotype">
       <h2>Corporate Logomark / Logotype</h2>
       <div class="logo-grid">
-        <a class="pane pane-1" href="logo-detail-1.html"><img src="assets/logo-v2/a-mark.svg?v=276" alt="ロゴマーク案1" /></a>
-        <a class="pane pane-2" href="logo-detail-2.html"><img src="assets/logo-v2/b-mark.svg?v=276" alt="ロゴマーク案2" /></a>
-        <a class="pane pane-3" href="logo-detail-3.html"><img src="assets/logo-v2/c-mark.svg?v=276" alt="ロゴマーク案3" /></a>
-      </div>
-    </section>
-
-    <!-- ============ Aptitude Test Logomark / Logotype(素材待ち) ============
-         Figma 587:12424。3枠とも中身は未確定のため、既存と同じ寸法の
-         空パネルだけを置く(画像・リンクが決まり次第 .pane に追加する)。 -->
-    <section class="logos stage stage-3" aria-label="Aptitude Test Logomark / Logotype">
-      <h2>Aptitude Test Logomark / Logotype</h2>
-      <div class="logo-grid">
-        <div class="pane pane-empty"></div>
-        <div class="pane pane-empty"></div>
-        <div class="pane pane-empty"></div>
+        <a class="pane pane-1" href="logo-detail-1.html"><img src="assets/logo-v2/a-mark.svg?v=281" alt="ロゴマーク案1" /></a>
+        <a class="pane pane-2" href="logo-detail-2.html"><img src="assets/logo-v2/b-mark.svg?v=281" alt="ロゴマーク案2" /></a>
+        <a class="pane pane-3" href="logo-detail-3.html"><img src="assets/logo-v2/c-mark.svg?v=281" alt="ロゴマーク案3" /></a>
       </div>
     </section>
 
     <!-- ============ Recruitment Site Design(素材待ち) ============
-         Figma 587:12443。上に同じく空パネルのみ。 -->
+         Figma 587:12443。中身が未確定のため空パネルのみ。 -->
     <section class="logos stage stage-3" aria-label="Recruitment Site Design">
       <h2>Recruitment Site Design</h2>
       <div class="logo-grid">
@@ -420,6 +428,40 @@
         <div class="pane pane-empty"></div>
       </div>
     </section>
+
+    <!-- ============ 適性検査 Logomark / Logotype ============
+         Figma 587:12424。3列×2段=6案。1段目=イタリック / 2段目=正体 の
+         2スタイル × 3ネーミング(Cuoport / Cuolabo / Cuo適性検査)。
+         遷移先が無いので <a> ではなく <div>(ホバーのズームも掛からない)。
+         画像はFigmaの実体がベクターでないため3x書き出しのPNG。 -->
+    <section class="logos stage stage-3" aria-label="適性検査 Logomark / Logotype">
+      <h2>適性検査 Logomark / Logotype</h2>
+      <div class="logo-grid">
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a1-cuoport-italic.png?v=281" width="178" height="67" alt="適性検査ロゴ案 Cuoport(イタリック)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a2-cuolabo-italic.png?v=281" width="178" height="67" alt="適性検査ロゴ案 Cuolabo(イタリック)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-a3-cuoshiken-italic.png?v=281" width="240" height="67" alt="適性検査ロゴ案 Cuo適性検査(イタリック)" /></div>
+      </div>
+      <div class="logo-grid logo-grid--row2">
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b1-cuoport.png?v=281" width="176" height="75" alt="適性検査ロゴ案 Cuoport(正体)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b2-cuolabo.png?v=281" width="178" height="76" alt="適性検査ロゴ案 Cuolabo(正体)" /></div>
+        <div class="pane pane-apt"><img src="assets/aptitude-logos/apt-b3-cuoshiken.png?v=281" width="236" height="67" alt="適性検査ロゴ案 Cuo適性検査(正体)" /></div>
+      </div>
+    </section>
+
+    <!-- PROD-STRIP:START — 本番では非公開のセクション
+         (scripts/deploy-production.sh が START〜END を丸ごと除去) -->
+    <!-- ============ 10th Anniversary Rebranding(素材待ち) ============
+         Figma 666:11564。中身が未確定のため、既存と同じ寸法の
+         空パネル3枚のみを置く。 -->
+    <section class="logos stage stage-3" aria-label="10th Anniversary Rebranding">
+      <h2>10th Anniversary Rebranding</h2>
+      <div class="logo-grid">
+        <div class="pane pane-empty"></div>
+        <div class="pane pane-empty"></div>
+        <div class="pane pane-empty"></div>
+      </div>
+    </section>
+    <!-- PROD-STRIP:END -->
   </div>
 
   <!-- ============ Design concept モーダル ============ -->
